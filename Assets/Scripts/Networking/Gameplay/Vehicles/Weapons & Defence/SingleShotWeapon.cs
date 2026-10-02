@@ -52,11 +52,11 @@ public class SingleShotWeapon : VehicleWeaponController
             // shell.isPooled.Value = true;
             shell.name = $"Shell (Pooled, {playerName})";
             
-            NetworkObject shellNetObj = shell.NetworkObject;
-            shellNetObj.Spawn(true);
+            // NetworkObject shellNetObj = shell.NetworkObject;
+            // shellNetObj.Spawn(true);
 
-            shellLookup.Add(shellNetObj, shell);
-            pooledShells.Enqueue(shellNetObj);
+            shellLookup.Add(shell.NetworkObject, shell);
+            pooledShells.Enqueue(shell.NetworkObject);
         }
         Debug.Log($"Server: Created Pool of {initPoolSize} shells for {this.transform.root.gameObject.name}!");
     }
@@ -79,22 +79,19 @@ public class SingleShotWeapon : VehicleWeaponController
         {
             shell = Instantiate(weapon.shellPrefab);
             shellNetObj = shell.NetworkObject;
+            // Create lookup
+            shellLookup.TryAdd(shellNetObj, shell);
         }
-
-        // Create lookup
-        shellLookup.TryAdd(shellNetObj, shell);
         
-        // Spawn it for everyone, if not spawned
-        if (!shellNetObj.IsSpawned)
-            shellNetObj.Spawn(true);
+        shell.transform.SetPositionAndRotation(position, rotation);
+        shell.gameObject.SetActive(true);
         
-        // Called even if already the owner - This is triggers both WeaponShell.OnGainedOwnership()
-        // and NetworkTransform's OnOwnershipChanged authority refresh. Authority refresh cant be
-        // triggered any other way, and is required for Teleporting() on the new owner
-        shellNetObj.ChangeOwnership(newOwnerID);
-        
+        // NOTE: Setting SpawnData must be done to ensure the client who recieved ownership, does so with the new spawn data
         // Sync state
         shell.spawnData.Value = new ShellSpawnData(!shell.spawnData.Value.DirtyBool, position, rotation, false, new NetworkString(GameplayNetworkManager.Instance.GetPlayerName((int)newOwnerID)));
+        
+        // Spawn it for everyone, if not spawned
+        shellNetObj.SpawnWithOwnership(newOwnerID, destroyWithScene: true);
         
         // Setup locally for server
         shell.Setup(this, position, rotation);

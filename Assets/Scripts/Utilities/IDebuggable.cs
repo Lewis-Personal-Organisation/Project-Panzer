@@ -1,4 +1,6 @@
+using UnityEngine;
+
 public interface IDebuggable
 {
-    public bool DebugMode { get; set; }
+    [field: SerializeField] public bool DebugMode { get; set; }
 }

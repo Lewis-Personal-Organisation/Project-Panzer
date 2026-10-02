@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class UIManager : Singleton<UIManager>
+public class UIManager : Singleton<UIManager>, IDebuggable
 {
 #if UNITY_EDITOR
 	public Panel[] activePanels;
@@ -22,10 +22,6 @@ public class UIManager : Singleton<UIManager>
 	{
 		base.Awake();
 		DontDestroyOnLoad(this);
-
-		// SceneData.LabelFixed("TEST LABEL", 10, 10);
-		// SceneData.Label("Labels Count: ", $"{SceneData.labels.Count}", 10, 20);
-		// SceneData.Texture(64,64, Color.cyan);
 	}
 
 	public void SetInitialPanels(params Panel[] panels)
@@ -263,4 +259,6 @@ public class UIManager : Singleton<UIManager>
 			Debug.Log($"Panel {i}: {stack[i]} on stack!");
 		}
 	}
+	
+	public bool DebugMode { get; set; }
 }

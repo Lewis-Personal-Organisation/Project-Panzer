@@ -757,6 +757,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98c88a42dd8df8743a07e0f140f64fe5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sceneryMask:
+    serializedVersion: 2
+    m_Bits: 0
+  sceneryCollider: {fileID: 401493518992254805}
+  inputSpeed: 0
+  OnCollisionEnterEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 53200175157320520}
+        m_TargetAssemblyTypeName: VehicleBodyMover, Assembly-CSharp
+        m_MethodName: OnCustomCollisionEnter
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnCollisionExitEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &2136361414815535393
 MonoBehaviour:
   m_ObjectHideFlags: 0

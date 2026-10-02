@@ -14,13 +14,79 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   turnSpeed: 65
   <forwardSpeed>k__BackingField: 16.8
-  <forceMultiplier>k__BackingField: 27.5
+  <zForceMultiplier>k__BackingField: 27.5
   <backwardSpeed>k__BackingField: 5
-  <speedDelta>k__BackingField: 0.8
+  <accelCurve>k__BackingField:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 22.4
+      inSlope: -4.2262764
+      outSlope: -4.2262764
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.053333335
+    - serializedVersion: 3
+      time: 0.25
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 1
+      inWeight: 0.7422222
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  <accelBackCurve>k__BackingField:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 3.5
+      inSlope: -4.2262764
+      outSlope: -4.2262764
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.053333335
+    - serializedVersion: 3
+      time: 0.25
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 1
+      inWeight: 0.7422222
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  <backwardSpeedDelta>k__BackingField: 0.8
   <brakeDelta>k__BackingField: 5
   <steerVelocity>k__BackingField: 3
   <physicsBounciness>k__BackingField: 0.375
-  <traction>k__BackingField: 0.888
+  <traction>k__BackingField: 0.107
   torqueMultipler: 30
   maxAngularVelocity: 1.25
   steeringPrecision: 50

@@ -7,9 +7,11 @@ public class VehicleMobility : ScriptableObject
     [Header("Movement")]
     public float turnSpeed = 180.0f;
     [field: SerializeField] public float forwardSpeed { get; private set; }
-    [field: SerializeField] public float forceMultiplier { get; private set; } = 150F;
+    [field: SerializeField] public float zForceMultiplier { get; private set; } = 150F;
     [field: SerializeField] public float backwardSpeed { get; private set; }
-    [field: SerializeField] public float speedDelta { get; private set; }
+    [field: SerializeField] public AnimationCurve accelCurve { get; private set; }
+    [field: SerializeField] public AnimationCurve accelBackCurve { get; private set; }
+    [field: SerializeField] public float backwardSpeedDelta { get; private set; }
     [field: SerializeField] public float brakeDelta { get; private set; }
     [field: SerializeField] public float steerVelocity { get; private set; }
     [field: SerializeField] public float physicsBounciness { get; private set; }
@@ -20,12 +22,6 @@ public class VehicleMobility : ScriptableObject
     public float maxAngularVelocity = 1.35F;
     [Tooltip("Steering sharpness - Higher values result in steering feeling precise")]
     public float steeringPrecision = 130;
-    
-    // [FormerlySerializedAs("angleLimit")]
-    // [Header("Stabilisation/Correction Variables")]
-    // public float minAngleForCorrection = 5F;
-    // [Tooltip("The force used to correct the vehicle rotation")]
-    // public float correctionTorqueForce = 5F;
     
     [Header("Turret")]
     public float turretRotationSpeed = 240.0f;

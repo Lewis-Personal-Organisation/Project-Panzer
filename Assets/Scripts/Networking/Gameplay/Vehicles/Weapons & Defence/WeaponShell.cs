@@ -20,9 +20,6 @@ public class WeaponShell : WeaponAmmoBehaviour, IDebuggable
     private Action OnNetworkUpdate;
     private Action OnNetworkFixedUpdate;
 
-    [Header("Debugging")]
-    [SerializeField] private bool debugMode;
-    public bool DebugMode { get => debugMode; set => debugMode = value; }
     [ShowIf("debugMode", true)] public bool isTraversing = false;
     [ShowIf("debugMode", true)] public Vector3 startPos;
     private CancellationTokenSource _cts;
@@ -66,8 +63,13 @@ public class WeaponShell : WeaponAmmoBehaviour, IDebuggable
     public override void OnNetworkSpawn()
     {
         base.OnNetworkSpawn();
-        spawnData.OnValueChanged += OnSpawnDataChanged;
         
+        // Enable locally
+        trailRenderer.Clear();
+        trailRenderer.emitting = true;
+        gameObject.SetActive(true);
+        
+        spawnData.OnValueChanged += OnSpawnDataChanged;
         OnSpawnDataChanged(spawnData.Value, spawnData.Value);
     }
 
@@ -75,8 +77,15 @@ public class WeaponShell : WeaponAmmoBehaviour, IDebuggable
     {
         base.OnNetworkDespawn();
         spawnData.OnValueChanged -= OnSpawnDataChanged;
+
+        trailRenderer.emitting = false;
+
+        // Turn off local updates & hide mesh
+        OnNetworkUpdate = null;
+        OnNetworkFixedUpdate = null;
+        gameObject.SetActive(false);
     }
-    
+
     private void OnSpawnDataChanged(ShellSpawnData oldData, ShellSpawnData newData)
     {
         if (newData.Pooled)
@@ -93,14 +102,8 @@ public class WeaponShell : WeaponAmmoBehaviour, IDebuggable
             OnNetworkUpdate = OwnerNetworkUpdate;
             OnNetworkFixedUpdate = NetworkedFixedUpdate;
             
-            ToggleVisuals(true);
-        }
-        
-        // Clear Trail so it doesn't stretch from Pooled to new location, for all clients
-        if (trailRenderer != null)
-        {
             trailRenderer.Clear();
-            trailRenderer.emitting = true;
+            ToggleVisuals(true);
         }
     }
 
@@ -195,4 +198,6 @@ public class WeaponShell : WeaponAmmoBehaviour, IDebuggable
     {
         rigidBody.MovePosition(rigidBody.position + transform.forward * (velocity * Time.fixedDeltaTime));
     }
+    
+    public bool DebugMode { get; set; }
 }
