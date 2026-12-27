@@ -50,7 +50,7 @@ public class VehicleGunAngleTester : MonoBehaviour
         Handles.color = shotColour;
         Handles.DrawLine(aimTransform.position, hit.point, handleLineThickness);
 
-        if (result.didRicochet && result.direction.sqrMagnitude > 0.001f)
+        if (result.ricochet && result.direction.sqrMagnitude > 0.001f)
         {
             Handles.color = bounceColour;
             Handles.DrawLine(hit.point, hit.point + result.direction.normalized * bounceLength, handleLineThickness);
@@ -59,9 +59,9 @@ public class VehicleGunAngleTester : MonoBehaviour
         Handles.Label(
             hit.transform.position+ Vector3.up * resultDebugHeight,
             new GUIContent(
-                $"Hit: {(result.didRicochet ? "Deflected" : "Absorbed")}\n" +
+                $"Hit: {(result.ricochet ? "Deflected" : "Absorbed")}\n" +
                 $"Angle: {result.hitAngle.ToString("F3", System.Globalization.CultureInfo.InvariantCulture)}\n" +
-                $"Side: {result.boxColliderHitSide}\n"),
+                $"Side: {result.hitSide}\n"),
             style);
     }
 
@@ -74,12 +74,12 @@ public class VehicleGunAngleTester : MonoBehaviour
             if (hit.collider is BoxCollider boxCollider)
             {
                 Debug.DrawLine(aimTransform.position, hit.point, shotColour, float.MinValue);
-                result = boxCollider.ReflectWithAngleAdvFromDirection(hit.point, aimTransform.forward, minAngleForRicochet);
+                result = boxCollider.ReflectResultForDirection(hit.point, aimTransform.forward, minAngleForRicochet);
                 return;
             }
         }
 
-        result.didRicochet = false;
+        result.ricochet = false;
         result.hitAngle = float.MinValue;
     }
 }

@@ -39,21 +39,22 @@ public class VehicleWeaponLeanController : VehicleLeanController
         reverse = false;
     }
     
-    public override void UpdateLeanValues()
+    public override void UpdateState()
     {
         if (!enabled)
             return;
         
-        currentLeanTime += Time.deltaTime * (reverse ? -1F : 1F);
-        float normalizedLean = (currentLeanTime / weaponController.weapon.leanTime) * 2F;
+        currentLeanTime += Time.deltaTime * leanSpeed * (reverse ? -1F : 1F);
         
         // Reverse the UpdateLeanValues at midpoint
-        if (!reverse && currentLeanTime >= weaponController.weapon.leanTime * 0.5F)
+        if (currentLeanTime >= weaponController.weapon.leanTime * 0.5F && !reverse)
             reverse = true;
 
-        baseXLean = Mathf.MoveTowards(baseXLean, reverse ? 0 : weaponController.weapon.xLeanMax * turretCross.x, Time.deltaTime * xStep);
-        baseZLean = Mathf.MoveTowards(baseZLean, reverse ? 0 : weaponController.weapon.zLeanMax * turretCross.z, Time.deltaTime * zStep);
-
+        baseXLean = Mathf.MoveTowards(baseXLean, reverse ? 0 : weaponController.weapon.xLeanMax * turretCross.x, Time.deltaTime * xStep * leanSpeed);
+        baseZLean = Mathf.MoveTowards(baseZLean, reverse ? 0 : weaponController.weapon.zLeanMax * turretCross.z, Time.deltaTime * zStep * leanSpeed);
+        
+        float normalizedLean = (currentLeanTime / weaponController.weapon.leanTime) * 2F;
+        
         // Apply Ease function
         easedXLean = Easer.Calculate(reverse ? leanInFunction : leanOutFunction, normalizedLean);
         easedZLean = Easer.Calculate(reverse ? leanInFunction : leanOutFunction, normalizedLean);

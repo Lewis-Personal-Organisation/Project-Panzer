@@ -5,7 +5,7 @@ using UnityEngine.Events;
 using System;
 using System.Text;
 
-public enum TextSubmissionContext
+public enum TextContext
 {
 	PlayerName,
 	RelayJoinCode
@@ -13,10 +13,10 @@ public enum TextSubmissionContext
 
 public class TextInputUI : Panel
 {
-	private int MaxInputTextLength => textInputContext == TextSubmissionContext.PlayerName ? 10 : JoinCode.maxLength;
+	private int MaxInputTextLength => textInputContext == TextContext.PlayerName ? 10 : JoinCode.maxLength;
 
 	[Header("Text Input")]
-	[SerializeField] private TextSubmissionContext textInputContext;
+	[SerializeField] private TextContext textInputContext;
 	[SerializeField] private TextMeshProUGUI inputTitle;
 	[SerializeField] private TextMeshProUGUI inputText;
 	[SerializeField] private Button pasteButton;
@@ -50,11 +50,11 @@ public class TextInputUI : Panel
 		OnUpdate?.Invoke();
 	}
 
-	public Panel Prepare(bool isShowing, bool forceHideCloseButton = false, TextSubmissionContext context = TextSubmissionContext.PlayerName)
+	public Panel Prepare(bool isShowing, bool forceHideCloseButton = false, TextContext context = TextContext.PlayerName)
 	{
 		if (isShowing)
 		{
-			if (context == TextSubmissionContext.PlayerName)
+			if (context == TextContext.PlayerName)
 			{
 				inputTitle.text = "Enter a Username";
 				
@@ -95,7 +95,7 @@ public class TextInputUI : Panel
 		foreach (char chr in Input.inputString)
 		{
 			// Char add - If char is Letter/Number length is not more than 10, update text
-			if (Char.IsLetterOrDigit(chr) && keyboardString.Length + 1 <= MaxInputTextLength)
+			if (char.IsLetterOrDigit(chr) && keyboardString.Length + 1 <= MaxInputTextLength)
 			{
 				keyboardString.Append(chr);
 				inputText.text = keyboardString.ToString();
@@ -143,12 +143,12 @@ public class TextInputUI : Panel
 
 		switch (textInputContext)
 		{
-			case TextSubmissionContext.PlayerName:
+			case TextContext.PlayerName:
 				PreGameplayUI.MainMenu.Prepare(inputText.text);
 				GameSave.PlayerName = PreGameplayUI.MainMenu.nameDisplayText.text;
 				
 				UIManager.PopAllAndPush(PreGameplayUI.MainMenu);
-				SceneData.Label("UI View: ", UIManager.CurrentPanel.GetPanel().name);
+				// SceneData.Label("UI View: ", UIManager.CurrentPanel.GetPanel().name);
 
 				if (LobbyManager.previouslyRefusedUsername)
 				{
@@ -156,7 +156,7 @@ public class TextInputUI : Panel
 				}
 				break;
 			
-			case TextSubmissionContext.RelayJoinCode:
+			case TextContext.RelayJoinCode:
 				Debug.Log($"Trying to Submit Text for lobby: '{inputText.text}'");
 				if (JoinCode.IsValid(inputText.text.ToUpper()))
 				{

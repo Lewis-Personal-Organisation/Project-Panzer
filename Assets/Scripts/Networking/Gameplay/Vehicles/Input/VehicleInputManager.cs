@@ -3,33 +3,36 @@ using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.Serialization;
 
+public enum VehicleState
+{
+    None,
+    Forward,
+    Backward,
+    BackAndRotating,
+    ForAndRotating,
+    Rotating,
+};
+
 public class VehicleInputManager : MonoBehaviour
 {
-    public enum TraversalState
-    {
-        None,
-        MovingForward,
-        MovingBackward,
-        MovingBackwardAndRotating,
-        MovingForwardAndRotating,
-        Rotating,
-    };
-    
     public float moveInput { get; private set; } = 0F;
     public float turnInputValue { get; private set; } = 0.0f;
+    
     public int rotationInput => turnInputValue > 0 ? 1 : turnInputValue < 0 ? -1 : 0;
-    public TraversalState vehicleState => (rotationInput, moveInput) switch
+    public bool rotatingAndMoving => vehicleState is VehicleState.BackAndRotating or VehicleState.ForAndRotating;
+    public bool isMovingBackward => vehicleState is VehicleState.Backward or VehicleState.BackAndRotating;
+    public VehicleState vehicleState => (rotationInput, moveInput) switch
     {
-        (0, 0) => TraversalState.None,
-        (0, -1) => TraversalState.MovingBackward,
-        (-1 or 1, -1) => TraversalState.MovingBackwardAndRotating,
-        (0, 1) => TraversalState.MovingForward,
-        (-1 or 1, 1) => TraversalState.MovingForwardAndRotating,
-        (-1 or 1, 0) => TraversalState.Rotating,
-        _ => TraversalState.None
+        (0, 0) => VehicleState.None,
+        (0, -1) => VehicleState.Backward,
+        (-1 or 1, -1) => VehicleState.BackAndRotating,
+        (0, 1) => VehicleState.Forward,
+        (-1 or 1, 1) => VehicleState.ForAndRotating,
+        (-1 or 1, 0) => VehicleState.Rotating,
+        _ => VehicleState.None
     };
-    public void SetLastInputState() => lastTraversalState = vehicleState;
-    public TraversalState lastTraversalState;
+    public void SetLastInputState() => lastInputVehicleState = vehicleState;
+    public VehicleState lastInputVehicleState;
     public float MouseXDelta => Input.GetAxis("Mouse X");
     public float MouseYDelta => Input.GetAxis("Mouse Y");
     public bool lmbPressed = false;
@@ -40,7 +43,6 @@ public class VehicleInputManager : MonoBehaviour
         moveInput = Input.GetAxisRaw("Vertical");
         turnInputValue = Input.GetAxis("Horizontal");
         lmbPressed = Input.GetMouseButtonDown(0);
-        
     }
 
     private void OnDisable()
@@ -48,5 +50,12 @@ public class VehicleInputManager : MonoBehaviour
         moveInput = 0;
         turnInputValue = 0;
         lmbPressed = false;
+    }
+
+    public void Reset()
+    {
+        moveInput = 0;
+        turnInputValue = 0;
+        enabled = true;
     }
 }

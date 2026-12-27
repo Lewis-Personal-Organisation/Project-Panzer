@@ -63,20 +63,43 @@ public class WeaponShell : WeaponAmmoBehaviour, IDebuggable
     public override void OnNetworkSpawn()
     {
         base.OnNetworkSpawn();
+
+        // Must be before Bind, so the callback sees the new data
+        if (IsServer)
+            spawnData.Value = pendingSpawnData;
         
         // Enable locally
         trailRenderer.Clear();
         trailRenderer.emitting = true;
         gameObject.SetActive(true);
         
-        spawnData.OnValueChanged += OnSpawnDataChanged;
-        OnSpawnDataChanged(spawnData.Value, spawnData.Value);
+        
+        spawnData.Bind((old, newData) => 
+        {
+            if (newData.Pooled)
+                return;
+        
+            // Setup shell if it's owned by this client
+            if (IsOwner)
+            {
+                Debug.Log($"We now own Shell {transform.name}. It was {(newData.Pooled ? "pooled" : "fired")}", gameObject);
+                networkTransform.Teleport(newData.Position, newData.Rotation, transform.localScale);
+                
+                lifetimeTimer = lifetime;
+            
+                OnNetworkUpdate = OwnerNetworkUpdate;
+                OnNetworkFixedUpdate = NetworkedFixedUpdate;
+            
+                trailRenderer.Clear();
+                ToggleVisuals(true);
+            }
+        });
     }
 
     public override void OnNetworkDespawn()
     {
         base.OnNetworkDespawn();
-        spawnData.OnValueChanged -= OnSpawnDataChanged;
+        spawnData.Unbind();
 
         trailRenderer.emitting = false;
 
@@ -85,28 +108,7 @@ public class WeaponShell : WeaponAmmoBehaviour, IDebuggable
         OnNetworkFixedUpdate = null;
         gameObject.SetActive(false);
     }
-
-    private void OnSpawnDataChanged(ShellSpawnData oldData, ShellSpawnData newData)
-    {
-        if (newData.Pooled)
-            return;
-        
-        // Setup shell if it's owned by this client
-        if (IsOwner)
-        {
-            Debug.Log($"We now own Shell {transform.name}. It was {(newData.Pooled ? "pooled" : "fired")}", gameObject);
-            networkTransform.Teleport(newData.Position, newData.Rotation, transform.localScale);
-                
-            lifetimeTimer = lifetime;
-            
-            OnNetworkUpdate = OwnerNetworkUpdate;
-            OnNetworkFixedUpdate = NetworkedFixedUpdate;
-            
-            trailRenderer.Clear();
-            ToggleVisuals(true);
-        }
-    }
-
+    
     /// <summary>
     /// Called by the server or Locally in non-networked scenarios
     /// </summary>
@@ -142,6 +144,7 @@ public class WeaponShell : WeaponAmmoBehaviour, IDebuggable
         if (lifetimeTimer <= 0)
         {
             VehicleController.Instance.WeaponController.ReturnToPoolServerRpc(NetworkObject);
+            OnNetworkUpdate = null;
         }
     }
 

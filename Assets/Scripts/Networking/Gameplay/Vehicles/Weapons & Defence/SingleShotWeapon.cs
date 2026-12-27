@@ -53,7 +53,7 @@ public class SingleShotWeapon : VehicleWeaponController
             shell.name = $"Shell (Pooled, {playerName})";
             
             // NetworkObject shellNetObj = shell.NetworkObject;
-            // shellNetObj.Spawn(true);
+            // shell.NetworkObject.Spawn(true);
 
             shellLookup.Add(shell.NetworkObject, shell);
             pooledShells.Enqueue(shell.NetworkObject);
@@ -88,9 +88,17 @@ public class SingleShotWeapon : VehicleWeaponController
         
         // NOTE: Setting SpawnData must be done to ensure the client who recieved ownership, does so with the new spawn data
         // Sync state
-        shell.spawnData.Value = new ShellSpawnData(!shell.spawnData.Value.DirtyBool, position, rotation, false, new NetworkString(GameplayNetworkManager.Instance.GetPlayerName((int)newOwnerID)));
+        //shell.spawnData.Value = new ShellSpawnData(!shell.spawnData.Value.DirtyBool, position, rotation, false, new NetworkString(GameplayNetworkManager.Instance.GetPlayerName((int)newOwnerID)));
+        shell.PrepareSpawnData(new ShellSpawnData(
+            !shell.spawnData.Value.DirtyBool,
+            position,
+            rotation,
+            false,
+            new NetworkString(GameplayNetworkManager.Instance.GetPlayerName((int)newOwnerID))));
+        
         
         // Spawn it for everyone, if not spawned
+        // if (shellNetObj.IsSpawned)
         shellNetObj.SpawnWithOwnership(newOwnerID, destroyWithScene: true);
         
         // Setup locally for server

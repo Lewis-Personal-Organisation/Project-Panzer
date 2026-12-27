@@ -92,6 +92,10 @@ public class LobbyUI : Panel
 
 	public void OnLobbyChanged(Lobby updatedLobby, bool isGameReady)
 	{
+		Debug.Log($"gameReady={isGameReady}, button={readyButton.interactable}, players=" +
+		          string.Join(", ", activeLobby.Players.ConvertAll(p =>
+			          $"{p.Id}:{p.Data[PlayerDictionaryData.isReadyKey].Value}")));
+		
 		AdjustPlayerSlots();
 		AdjustLocalReadyButton();
 
@@ -133,7 +137,7 @@ public class LobbyUI : Panel
 	{
 		if (isGameReady)
 		{
-			await LobbyManager.Instance.activeLobbyEvents.UnsubscribeAsync();
+			await LobbyManager.Instance.UnsubscribeFromLobbyEventsAsync();
 			
 			UIManager.Instance.UpdateGameView(View.Gameplay);
 			
@@ -146,7 +150,7 @@ public class LobbyUI : Panel
 	{
 		if (isGameReady)
 		{
-			await LobbyManager.Instance.activeLobbyEvents.UnsubscribeAsync();
+			await LobbyManager.Instance.UnsubscribeFromLobbyEventsAsync();
 			
 			UIManager.Instance.UpdateGameView(View.Gameplay);
 
@@ -159,6 +163,7 @@ public class LobbyUI : Panel
 		leaveButton.interactable = true;
 		joinCodeText.text = lobbyCode;
 		joinCodeGroup.SetActive(true);
+		joinCodeCopyButton.gameObject.SetActive(true);
 		chooseVehicleViewGameObject.SetActive(false);
 		title.text = lobbyTittle;
 		

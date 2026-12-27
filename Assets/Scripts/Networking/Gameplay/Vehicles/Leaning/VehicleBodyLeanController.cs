@@ -15,7 +15,7 @@ public class VehicleBodyLeanController : VehicleLeanController
 
     private VehicleMobility data => vehicle.mobility;
 
-    [SerializeField] private RigidBodyVelocityTracker velocityTracker;
+    private RigidBodyVelocityTracker velocityTracker => vehicle.velocityTracker;
     public bool debug;
     [ShowIf("debug"), PropertyRange(-1, 1)] public float moveInput;
     [ShowIf("debug")] public float zVelocity;
@@ -67,7 +67,7 @@ public class VehicleBodyLeanController : VehicleLeanController
     };
     
     
-    public override void UpdateLeanValues()
+    public override void UpdateState()
     {
         if (!enabled) return;
 

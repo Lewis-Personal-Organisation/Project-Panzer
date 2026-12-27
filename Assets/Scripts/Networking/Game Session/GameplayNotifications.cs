@@ -80,12 +80,22 @@ public class GameplayNotifications : NetworkBehaviour
 
     private void Update()
     {
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            NotifyPlayer("Test Message!", (ulong)GameplayNetworkManager.playerAvatars.RandomElementExcludingIndex(GameplayNetworkManager.localIndex).netIndex.Value);    
+        }
+
+        if (Input.GetKeyDown(KeyCode.Slash))
+        {
+            NotifyServer("To Server Message!");
+        }
+        
         if (Application.isPlaying)
         {
             // DEBUG
             if (Input.GetKey(KeyCode.LeftControl) && Input.GetKeyDown(KeyCode.M))
             {
-                Request($"Debug Message | Time: {(int)Time.time}!");
+                NotifyAllPlayers($"Debug Message | Time: {(int)Time.time}!");
             }
             
             // If we are waiting to spawn, try spawning if area is clear
@@ -138,9 +148,73 @@ public class GameplayNotifications : NetworkBehaviour
     }
 
     /// <summary>
+    /// Request a network notification message to all players. Fallback to local message
+    /// </summary>
+    public void NotifyAllPlayers(string message)
+    {
+        if (!IsSpawned || !NetworkManager.Singleton)
+        {
+            Debug.LogWarning($"We aren't spawned, or we aren't in a MP session");
+            NotifyAllPlayersInternalServerRPC(message);
+        }
+        else
+            NotifyLocalPlayer(message);
+    }
+    
+    /// <summary>
+    /// Notify a specific player with a message, from our Client
+    /// </summary>
+    public void NotifyPlayer(string message, ulong playerID)
+    {
+        SendMessageToClientsServerRPC(message, playerID);
+    }
+
+    public void NotifySelf(string message)
+    {
+        NotifyLocalPlayer(message);
+    }
+
+    /// <summary>
+    /// Notify the server with a message
+    /// </summary>
+    /// <param name="message"></param>
+    public void NotifyServer(string message)
+    {
+        SendMessageToServerRPC(message);
+    }
+    
+    /// <summary>
+    /// Logs the message the server recieved
+    /// </summary>
+    [Rpc(SendTo.Server)]
+    public void SendMessageToServerRPC(string message, RpcParams rpcParams = default)
+    {
+        Debug.Log($"{rpcParams.Receive.SenderClientId} said '{message}'");
+    }
+    
+    /// <summary>
+    /// Notify the targeted client of the message passed to us (server) from sending client
+    /// </summary>
+    [Rpc(SendTo.Server)]
+    public void SendMessageToClientsServerRPC(string message, ulong playerID, RpcParams rpcParams = default)
+    {
+        RpcParams sendParams = RpcTarget.Single(playerID, RpcTargetUse.Temp);
+        DirectMessageRPC($"Client {rpcParams.Receive.SenderClientId}", message, sendParams);
+    }
+    
+    /// <summary>
+    /// Log the recieved message and client ID
+    /// </summary>
+    [Rpc(SendTo.SpecifiedInParams)]
+    private void DirectMessageRPC(string senderLabel, string message, RpcParams rpcParams = default)
+    {
+        Debug.Log($"{senderLabel} said '{message}'");
+    }
+    
+    /// <summary>
     /// Call to schedule a message popup
     /// </summary>
-    private void QueueLocalNotif(string text)
+    private void NotifyLocalPlayer(string text)
     {
         // Re-use pooled elements
         if (inactiveElements.Count > 0)
@@ -157,30 +231,14 @@ public class GameplayNotifications : NetworkBehaviour
             queuedElements.Add(controller);
         }
     }
-
-    /// <summary>
-    /// Request a network notification message to all players. Fallback to local message if not possible
-    /// </summary>
-    public void Request(string message)
-    {
-        if (!IsSpawned)
-        {
-            Debug.Log($"This script is not spawned yet!");
-        }
-        
-        if (NetworkManager.Singleton)
-            SendNetworkNotifServerRPC(message);
-        else
-            QueueLocalNotif(message);
-    }
     
     /// <summary>
     /// Queues a Gameplay Notification for the server. Alert clients to also Queue notifications
     /// </summary>
     [ServerRpc(RequireOwnership = false)]
-    private void SendNetworkNotifServerRPC(string message)
+    private void NotifyAllPlayersInternalServerRPC(string message)
     {
-        QueueLocalNotif(message);
+        NotifyLocalPlayer(message);
         SendNetworkNotifClientRPC(message);
     }
 
@@ -191,6 +249,6 @@ public class GameplayNotifications : NetworkBehaviour
     private void SendNetworkNotifClientRPC(string message)
     {
         if (NetworkManager.Singleton.IsServer) return;
-        QueueLocalNotif(message);
+        NotifyLocalPlayer(message);
     }
 }

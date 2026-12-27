@@ -1047,7 +1047,6 @@ RectTransform:
   m_Children:
   - {fileID: 662077500}
   - {fileID: 1472898251}
-  - {fileID: 885759003}
   m_Father: {fileID: 1123551784}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
@@ -3913,11 +3912,11 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 927151220}
-  m_Father: {fileID: 154720267}
+  m_Father: {fileID: 2066014648}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0.5}
-  m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 330, y: -67}
   m_SizeDelta: {x: 60, y: 50}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &885759004
@@ -4410,7 +4409,7 @@ MonoBehaviour:
   joinCodeCopyButton: {fileID: 885759004}
   joinCodeText: {fileID: 1472898252}
   chooseVehicleViewGameObject: {fileID: 2684560158741884811}
-  playerSlotResizeTime: 0.25
+  playerSlotResizeTime: 0.225
   sizeCurve:
     serializedVersion: 2
     m_Curve:
@@ -4425,7 +4424,7 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 1
-      value: 0.125
+      value: 0.25
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -9725,6 +9724,7 @@ RectTransform:
   - {fileID: 737083429}
   - {fileID: 3964536002456542643}
   - {fileID: 1942477854}
+  - {fileID: 885759003}
   m_Father: {fileID: 1123551784}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}

@@ -35,10 +35,10 @@ public class DummyDefence : MonoBehaviour
             
             
             // Reflect the target transform if its hits our Box Collider at or above ricochet angle
-            Extensions.ReflectResult reflectResult = collider.ReflectWithAngleAdvFromDirection(other.transform.position, ammo.transform.forward, minAngleForRicochet);
+            Extensions.ReflectResult reflectResult = collider.ReflectResultForDirection(other.transform.position, ammo.transform.forward, minAngleForRicochet);
             hit.reflectResult = reflectResult;
 
-            if (reflectResult.didRicochet && reflectResult.direction.sqrMagnitude > 0.001f)
+            if (reflectResult.ricochet && reflectResult.direction.sqrMagnitude > 0.001f)
             {
                 // Check if not near 0
                 if (!NetworkManager.Singleton)

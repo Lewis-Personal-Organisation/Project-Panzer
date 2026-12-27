@@ -52,11 +52,11 @@ public class DataStructs : MonoBehaviour
 
 		public int score;
 
-		public PlayerScoreData(PlayerAvatar playerAvatar)
+		public PlayerScoreData(PlayerNetworkAvatar playerNetworkAvatar)
 		{
-			playerId = playerAvatar.id;
-			playerName = playerAvatar.name;
-			score = playerAvatar.score;
+			playerId = playerNetworkAvatar.netId.Value.ToString();
+			playerName = playerNetworkAvatar.name;
+			score = playerNetworkAvatar.netScore.Value;
 		}
 	}
 }

@@ -1,124 +1,109 @@
 using System;
 using System.Collections.Generic;
+using System.Net;
 using Sirenix.OdinInspector;
 using Unity.Collections;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 
 public class VehicleBodyMover : LocalVehicleComponent
 {
-    [SerializeField] private LayerMask sceneryMask;
     [SerializeField] private Collider sceneryCollider;
-    public HashSet<int> sceneryTouchingIDs = new HashSet<int>();
+    [SerializeField] private LayerMask sceneryMask;
     
-    [SerializeField, Sirenix.OdinInspector.ReadOnly] private float inputSpeed;
+    [SerializeField, Sirenix.OdinInspector.ReadOnly] private float throttle;
     
     // external velocity
     private Vector3 externalVelocity;
     private float externalVelocityTimer;
     private float externalVelocityDuration;
     public bool hasExternalVelocity => externalVelocityTimer > 0;
-    
-    public float RetainedVelocity
-    {
-        get => velocityMultiplier;
-        set
-        {
-            value = Mathf.Clamp(value, 0, 1);
-            velocityMultiplier = Mathf.Lerp(1, 0.80F, value);       // 0.9714% at 0.143
-        }
-    }
-    private float velocityMultiplier = 1;
-    
-    private float TargetInputSpeed => vehicle.inputManager.moveInput switch
-    {
-        1 => 1,
-        -1 => -1,
-        _ => 0
-    };
+    private AnimationCurve GetAccelCurve(bool isBackward) => isBackward ? vehicle.mobility.accelBackCurve : vehicle.mobility.accelCurve;
     
     
     /// <summary>
     /// Moves the tank based on its grounded state, input values and gravity
     /// </summary>
-    public void MoveTank(bool partiallyGrounded)
+    public void MoveTank()
     {
-        if (partiallyGrounded)
+        VehicleInputManager input = vehicle.inputManager;
+        VehicleState state = input.vehicleState;
+        VehicleState lastState = input.lastInputVehicleState;
+        bool somewhatGrounded = vehicle.groundDetector.somewhatGrounded;
+        float dt = Time.fixedDeltaTime;
+
+        Vector3 localVel = vehicle.velocityTracker.Velocity;
+
+        if (ShouldResetInputSpeed(input, state, lastState))
+            throttle = 0f;
+        
+        ComputeThrottle(input, state, somewhatGrounded, out float targetSpeed, out float rate);
+        throttle = Mathf.MoveTowards(throttle, targetSpeed, rate * dt);
+
+        bool applyForwardForce = somewhatGrounded && state is not (VehicleState.Rotating or VehicleState.None) || localVel.z <= vehicle.mobility.steerVelocity;
+
+        if (applyForwardForce)
         {
-            switch (vehicle.inputManager.vehicleState)
-            {
-                case VehicleInputManager.TraversalState.MovingBackward or VehicleInputManager.TraversalState.MovingBackwardAndRotating:
+            float forwardForce = throttle * vehicle.mobility.zForceMultiplier;
+            vehicle.hullRigidbody.AddRelativeForce(Vector3.forward * forwardForce, ForceMode.Force);
+        }
+        
+        bool isMoving = state is not VehicleState.None;
+        if (!somewhatGrounded || !isMoving)
+        {
+            localVel.z = Mathf.MoveTowards(localVel.z, 0f, vehicle.mobility.brakeDelta * dt);
+        }
+        
+        vehicle.hullRigidbody.AddForce(vehicle.currentGravityForce * vehicle.hullRigidbody.mass * Vector3.down);
 
-                    bool resetInputSpeed = vehicle.inputManager.lastTraversalState == VehicleInputManager.TraversalState.Rotating && vehicle.mobility.steerVelocity > 0 ||
-                                           sceneryTouchingIDs.Count > 0 && inputSpeed > 0;
+        localVel.z = Mathf.Clamp(localVel.z, -vehicle.mobility.backwardSpeed, vehicle.mobility.forwardSpeed);
+        localVel.x *= Mathf.Exp(-vehicle.mobility.traction * dt);
 
-                    if (resetInputSpeed)
-                    {
-                        inputSpeed = 0;
-                        break;
-                    }
-                    
-                    // // Reset input speed, so we don't move forwards immediately (velocity would be positive when steer velocity is applied)
-                    // if (vehicle.inputManager.lastTraversalState == VehicleInputManager.TraversalState.Rotating && vehicle.mobility.steerVelocity > 0)
-                    // {
-                    //     inputSpeed = 0;
-                    //     break;
-                    // }
-                    
-                    // inputSpeed = Mathf.MoveTowards(inputSpeed, TargetInputSpeed, vehicle.mobility.backwardSpeedDelta * Time.deltaTime);
-                    inputSpeed = Mathf.MoveTowards(inputSpeed, TargetInputSpeed, vehicle.mobility.accelBackCurve.Evaluate(inputSpeed) * Time.deltaTime);
-                    Debug.Log($"Val {vehicle.mobility.accelBackCurve.Evaluate(inputSpeed)}");
-                    break;
+        vehicle.hullRigidbody.velocity = transform.TransformDirection(localVel) + GetCurrentExternalVelocity();
+        input.SetLastInputState();
 
-                case VehicleInputManager.TraversalState.MovingForward or VehicleInputManager.TraversalState.MovingForwardAndRotating:
-                    inputSpeed = Mathf.MoveTowards(inputSpeed, TargetInputSpeed, vehicle.mobility.accelCurve.Evaluate(inputSpeed) * Time.deltaTime);
-                    Debug.Log($"Val {vehicle.mobility.accelCurve.Evaluate(inputSpeed)}");
-                    break;
+        SceneData.Label($"Input State: ", $"{state.ToString()}");
+        SceneData.Label($"Target Speed: ", $"{targetSpeed}");
+        float dv = GetDriftPercentage_DEBUG();
+        SceneData.Label("Drift Velocity: ", $"{dv:F2}% | {(Mathf.Abs(localVel.x) < 1e-4f ? 0f : localVel.x):F2}");
+    }
+    
+    /// Reset speed to stop sudden speed inversion or delay, and idle rotating push effect
+    private bool ShouldResetInputSpeed(VehicleInputManager input, VehicleState state, VehicleState lastState)
+    {
+        // If moving backwards and was steering only (therefore moving forwards) last frame
+        // If moving backwards and colliding with scenery (stops inputSpeed holding at -1 which causes delay when player when to move forward
+        // If vehicle is rotating, but we are not trying to steer
+        bool wasSteeringLastFrame = lastState == VehicleState.Rotating && vehicle.mobility.steerVelocity > 0f;
+        bool escapingScenery = vehicle.stuckManager.touchingScenery && throttle > 0f;
+        bool idlePivot = state == VehicleState.Rotating && input.moveInput == 0f;
 
-                case VehicleInputManager.TraversalState.Rotating:
-                    inputSpeed = Mathf.MoveTowards(inputSpeed, 1, vehicle.mobility.accelCurve.Evaluate(inputSpeed) * Time.deltaTime);
-                    break;
+        return (input.isMovingBackward && (wasSteeringLastFrame || escapingScenery)) || idlePivot;
+    }
+    
+    /// <summary>
+    /// Determine the throttle input value
+    /// </summary>
+    private void ComputeThrottle(VehicleInputManager input, VehicleState state, bool isGrounded, out float targetSpeed, out float rate)
+    {
+        AnimationCurve curve = GetAccelCurve(input.isMovingBackward);
 
-                case VehicleInputManager.TraversalState.None:
-                    inputSpeed = Mathf.MoveTowards(inputSpeed, 0, vehicle.mobility.brakeDelta * Time.deltaTime);
-                    break;
-            }
+        if (!isGrounded || state == VehicleState.None)
+        {
+            targetSpeed = 0f;
+            rate = curve.Evaluate(throttle);
+        }
+        else if (state == VehicleState.Rotating)
+        {
+            targetSpeed = 1f;
+            rate = vehicle.mobility.accelCurve.Evaluate(throttle);
         }
         else
         {
-            inputSpeed = Mathf.MoveTowards(inputSpeed, 0, vehicle.mobility.accelCurve.Evaluate(inputSpeed) * Time.deltaTime);
+            targetSpeed = input.moveInput;
+            rate = curve.Evaluate(throttle);
         }
-
-        // SceneData.Label("Input Speed: ", $"{inputSpeed}", 10, 40, 550, 25, Color.black);
-
-        // If Rotating, target speed more than allowed and velocity is higher than allowed
-        if (vehicle.inputManager.vehicleState != VehicleInputManager.TraversalState.Rotating || vehicle.velocityTracker.z.velocity <= vehicle.mobility.steerVelocity)
-        {
-            vehicle.hullRigidbody.AddRelativeForce(Vector3.forward * inputSpeed * vehicle.mobility.zForceMultiplier, ForceMode.Force);
-        }
-
-        // Add Gravity
-        vehicle.hullRigidbody.AddForce(vehicle.gravitationalForce * vehicle.hullRigidbody.mass * Vector3.down);
-        
-        // Get Local velocity as vector
-        Vector3 localVelocity = transform.InverseTransformDirection(vehicle.hullRigidbody.velocity);
-        
-        // Clamp Z velocity
-        localVelocity.z = Mathf.Clamp(
-            localVelocity.z,
-            -vehicle.mobility.backwardSpeed,
-            vehicle.mobility.forwardSpeed
-        );
-        // SceneData.Label("Velocity: ", $"{vehicle.velocityTracker.z.Clamped(-vehicle.mobility.backwardSpeed, vehicle.mobility.forwardSpeed)}", 10, 60, 550, 25, Color.black);
-        
-        // Set the local velocity multiplier
-        localVelocity.x *= RetainedVelocity;
-        SceneData.Label("Retained Sideways Velocity: ", $"{GetDriftPercentage():F1}%");
-        
-        // Write back the new velocity
-        vehicle.hullRigidbody.velocity = transform.TransformDirection(localVelocity) + GetCurrentExternalVelocity();
-
-        vehicle.inputManager.SetLastInputState();
     }
 
     public void AddExternalVelocity(Vector3 velocity, float duration)
@@ -127,47 +112,13 @@ public class VehicleBodyMover : LocalVehicleComponent
         externalVelocityDuration = duration;
         externalVelocityTimer = duration;
     }
-
-
-    public void OnCustomCollisionEnter(OnCollisionDelegation collision)
-    {
-        if ((sceneryMask.value & 1 << collision.Collision.gameObject.layer) == 0)
-            return;
-
-        // Only register collidable IDs once
-        if (sceneryTouchingIDs.Add(collision.Collision.gameObject.GetInstanceID()))
-        {
-            Debug.Log($"Added {collision.Collision.gameObject.name} to collision list", collision.Collision.gameObject);
-        }
-    }
-
-    public void OnCustomCollisionExit(OnCollisionDelegation collision)
-    {
-        if ((sceneryMask.value & 1 << collision.Collision.gameObject.layer) == 0)
-            return;
-
-        // Only register collidable IDs once
-        if (sceneryTouchingIDs.Remove(collision.Collision.gameObject.GetInstanceID()))
-        {
-            Debug.Log($"Removed {collision.Collision.gameObject.name} from collision list", collision.Collision.gameObject);
-        }
-    }
-    
-    private void OnCollisionEnter(Collision other) => OnCollisionEnterEvent?.Invoke(new OnCollisionDelegation(sceneryCollider, other));
-    private void OnCollisionExit(Collision other) => OnCollisionExitEvent?.Invoke(new OnCollisionDelegation(sceneryCollider, other));
-    
-    [Tooltip("Which function should be called when Collision was entered.")]
-    public UnityEvent<OnCollisionDelegation> OnCollisionEnterEvent;
-    
-    [Tooltip("Which function should be called when Collision was exited.")]
-    public UnityEvent<OnCollisionDelegation> OnCollisionExitEvent;
     
     private Vector3 GetCurrentExternalVelocity()
     {
         if (externalVelocityTimer <= 0f)
             return Vector3.zero;
 
-        externalVelocityTimer -= Time.deltaTime;
+        externalVelocityTimer -= Time.fixedDeltaTime;
         float t = Mathf.Clamp01(externalVelocityTimer / externalVelocityDuration);
         return externalVelocity * t;
     }
@@ -175,7 +126,7 @@ public class VehicleBodyMover : LocalVehicleComponent
     /// <summary>
     /// Calculates what percentage of the vehicle's total movement is sliding sideways.
     /// </summary>
-    public float GetDriftPercentage()
+    public float GetDriftPercentage_DEBUG()
     {
         // 1. Get the local velocity vector
         Vector3 localVelocity = transform.InverseTransformDirection(vehicle.hullRigidbody.velocity);
@@ -189,5 +140,14 @@ public class VehicleBodyMover : LocalVehicleComponent
 
         // 3. Ratio of sideways speed out of total velocity mapped to 0-100%
         return (sidewaysSpeed / totalMoveSpeed) * 100f;
+    }
+
+    public void Reset()
+    {
+        externalVelocity = Vector3.zero;
+        externalVelocityDuration = 0;
+        externalVelocityTimer = 0;
+        
+        throttle = 0F;
     }
 }

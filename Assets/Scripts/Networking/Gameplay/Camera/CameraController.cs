@@ -7,6 +7,8 @@ using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.ProBuilder;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.Serialization;
 using Debug = UnityEngine.Debug;
 
@@ -28,6 +30,56 @@ public class CameraController : VehicleComponent, IVehicleComponentToggleable
     public bool takeOrbitInput = true;
     private Vector3 orbitOffset;
     
+    [SerializeField] private Volume volume;
+    [SerializeField] private float fadeDuration = 1.5f;
+    [SerializeField] private Color deathTint = new Color(1f, 0.94f, 0.65f, 1f); // Subtle warm yellow
+
+    private ColorAdjustments colorAdjustments;
+    private Coroutine deathFadeRoutine;
+
+
+    public void TriggerDeathTint()
+    {
+        if (colorAdjustments == null) return;
+
+        colorAdjustments.colorFilter.overrideState = true;
+
+        if (deathFadeRoutine != null)
+        {
+            StopCoroutine(deathFadeRoutine);
+        }
+
+        deathFadeRoutine = StartCoroutine(FadeColorFilter(colorAdjustments.colorFilter.value, deathTint, fadeDuration));
+    }
+
+    public void ResetDeathTint()
+    {
+        if (colorAdjustments == null) return;
+
+        if (deathFadeRoutine != null)
+        {
+            StopCoroutine(deathFadeRoutine);
+        }
+
+        colorAdjustments.colorFilter.value = Color.white;
+    }
+
+    private IEnumerator FadeColorFilter(Color startColor, Color targetColor, float duration)
+    {
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+            colorAdjustments.colorFilter.value = Color.Lerp(startColor, targetColor, t);
+            yield return null;
+        }
+
+        colorAdjustments.colorFilter.value = targetColor;
+        deathFadeRoutine = null;
+    }
+    
     
     /// <summary>
     /// Sets up this camera for a players vehicle during gameplay
@@ -45,6 +97,11 @@ public class CameraController : VehicleComponent, IVehicleComponentToggleable
         orbitOffset = transform.position - vehicle.hullBoneTransform.position;
         Cursor.lockState = hideCursor ? CursorLockMode.Locked : CursorLockMode.None;
         Cursor.visible = hideCursor;
+        
+        if (volume != null && volume.profile != null)
+        {
+            volume.profile.TryGet(out colorAdjustments);
+        }
         
         // Enable Camera functionality
         Enable();
@@ -119,6 +176,4 @@ public class CameraController : VehicleComponent, IVehicleComponentToggleable
     {
         OnProcessCamera -= ProcessCamera;
     }
-    
-    
 }

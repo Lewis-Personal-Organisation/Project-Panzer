@@ -1,5 +1,13 @@
+using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
+
+public enum RepositionContext
+{
+    Stuck,
+    Death
+}
 
 public class RepositionUI : Panel
 {
@@ -7,37 +15,67 @@ public class RepositionUI : Panel
     private Coroutine canvasFadeCoroutine;
     public bool isFading => canvasFadeCoroutine != null;
     public float fadeDuration;
+    public float fadeHoldTime = 0.5F;
+
+    public UnityAction OnStartFade;
+    public UnityAction OnMidFade;
+    public UnityAction OnEndFade;
     
     
-    public void RepositionPlayer(Vector3 safePosition, Quaternion safeRotation)
+    public void RepositionPlayer(Pose pose, RepositionContext context)
     {
         if (canvasFadeCoroutine == null)
         {
-            StartCoroutine(RepositionPlayerRoutine(safePosition, safeRotation));
+            if (context == RepositionContext.Stuck)
+            {
+                OnStartFade += () =>
+                {
+                    VehicleController.Instance.stuckManager.stuckTime = 0;
+                    VehicleController.Instance.defence.Disable();
+                    VehicleController.Instance.WeaponController.Disable();
+                };
+
+                OnMidFade += () =>
+                {
+                    VehicleController.Instance.ResetAndReposition(pose);
+                    VehicleController.Instance.PauseMenuEnable();
+                    VehicleController.Instance.defence.Enable();
+                };
+            }
+            else if ( context == RepositionContext.Death)
+            {
+                OnMidFade += () =>
+                {
+                    // Revert camera colour
+                    VehicleController.Instance.cameraController.ResetDeathTint();
+                    VehicleController.Instance.ResetAndReposition(pose);
+                    VehicleController.Instance.Revive();
+                };
+            }
+
+            StartCoroutine(RepositionPlayerRoutine());
         }
     }
     
-    private IEnumerator RepositionPlayerRoutine(Vector3 safePosition, Quaternion safeRotation)
+    private IEnumerator RepositionPlayerRoutine()
     {
-        VehicleController.Instance.stuckManager.stuckTime = 0;
-        VehicleController.Instance.defence.Disable();
-        
         repositionCanvasGroup.gameObject.SetActive(true);
+        OnStartFade?.Invoke();
         canvasFadeCoroutine = StartCoroutine(FadeCanvas(fadeDuration, 1F));
 
-        float wait = fadeDuration * 0.75F;
-        yield return new WaitForSeconds(wait);
+        yield return canvasFadeCoroutine;
         
-        VehicleController.Instance.hullRigidbody.MovePosition(safePosition);
-        VehicleController.Instance.hullRigidbody.MoveRotation(safeRotation);
-        VehicleController.Instance.EnableSoft();
-        VehicleController.Instance.defence.Enable();
+        yield return new WaitForSeconds(fadeHoldTime);
+        OnMidFade?.Invoke();
         
         canvasFadeCoroutine = StartCoroutine(FadeCanvas(fadeDuration, 0F));
-        
         yield return new WaitUntil(() => canvasFadeCoroutine == null);
-        
+        OnEndFade?.Invoke();
         repositionCanvasGroup.gameObject.SetActive(false);
+
+        OnStartFade = null;
+        OnMidFade = null;
+        OnEndFade = null;
     }
     
     private IEnumerator FadeCanvas(float duration, float targetAlpha)

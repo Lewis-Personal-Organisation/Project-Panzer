@@ -7,6 +7,7 @@ public abstract class VehicleLeanController : LocalVehicleComponent
 {
     protected float baseXLean;
     protected float baseZLean;
+    [SerializeField] protected float leanSpeed = 1F;
     public abstract float LeanX { get; }
     public abstract float LeanZ { get; }
 
@@ -15,5 +16,5 @@ public abstract class VehicleLeanController : LocalVehicleComponent
         base.Awake();
     }
     
-    public abstract void UpdateLeanValues();
+    public abstract void UpdateState();
 }

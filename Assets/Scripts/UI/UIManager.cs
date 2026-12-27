@@ -17,6 +17,8 @@ public class UIManager : Singleton<UIManager>, IDebuggable
 	public DataStructs.GameResultsData previousGameResults { get; private set; }
 	public bool arePreviousGameResultsSet { get; private set; }
 	
+	public bool DebugMode { get; set; }
+	
 	
 	private new void Awake()
 	{
@@ -24,7 +26,7 @@ public class UIManager : Singleton<UIManager>, IDebuggable
 		DontDestroyOnLoad(this);
 	}
 
-	public void SetInitialPanels(params Panel[] panels)
+	public void ShowInitialPanels(params Panel[] panels)
 	{
 		panelStack.Clear();
 		initialPanels = panels;
@@ -241,13 +243,13 @@ public class UIManager : Singleton<UIManager>, IDebuggable
 	/// <summary>
 	/// Pops all panels except the initial panel
 	/// </summary>
-	public static void PopAllPanels()
-	{
-		for (int i = 1; i < panelStack.Count; i++)
-		{
-			PopPanel();
-		}
-	}
+	// public static void PopAllPanels()
+	// {
+	// 	for (int i = 1; i < panelStack.Count; i++)
+	// 	{
+	// 		PopPanel();
+	// 	}
+	// }
 
 	public void LogPanelStack()
 	{
@@ -260,5 +262,4 @@ public class UIManager : Singleton<UIManager>, IDebuggable
 		}
 	}
 	
-	public bool DebugMode { get; set; }
 }

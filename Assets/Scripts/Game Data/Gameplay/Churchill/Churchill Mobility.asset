@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 488e81b4017096f4f8a2f07f7c5b15fd, type: 3}
   m_Name: Churchill Mobility
   m_EditorClassIdentifier: 
+  physicsMaterial: {fileID: 13400000, guid: 2f94797d334a81f469c4803175593586, type: 2}
   turnSpeed: 65
   <forwardSpeed>k__BackingField: 16.8
   <zForceMultiplier>k__BackingField: 27.5
@@ -86,7 +87,7 @@ MonoBehaviour:
   <brakeDelta>k__BackingField: 5
   <steerVelocity>k__BackingField: 3
   <physicsBounciness>k__BackingField: 0.375
-  <traction>k__BackingField: 0.107
+  <traction>k__BackingField: 4.44
   torqueMultipler: 30
   maxAngularVelocity: 1.25
   steeringPrecision: 50

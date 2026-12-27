@@ -1829,6 +1829,9 @@ MonoBehaviour:
   lookAheadDistance: 5
   hideCursor: 1
   takeOrbitInput: 1
+  volume: {fileID: 0}
+  fadeDuration: 1.5
+  deathTint: {r: 1, g: 0.94, b: 0.65, a: 1}
 --- !u!1001 &885954137
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3113,6 +3116,38 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7666651930663201895, guid: a985a14ea77ffa9499a68e72353be759, type: 3}
+      propertyPath: h
+      value: 81
+      objectReference: {fileID: 0}
+    - target: {fileID: 7666651930663201895, guid: a985a14ea77ffa9499a68e72353be759, type: 3}
+      propertyPath: w
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 7666651930663201895, guid: a985a14ea77ffa9499a68e72353be759, type: 3}
+      propertyPath: x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7666651930663201895, guid: a985a14ea77ffa9499a68e72353be759, type: 3}
+      propertyPath: y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7666651930663201895, guid: a985a14ea77ffa9499a68e72353be759, type: 3}
+      propertyPath: colour.a
+      value: 0.7647059
+      objectReference: {fileID: 0}
+    - target: {fileID: 7666651930663201895, guid: a985a14ea77ffa9499a68e72353be759, type: 3}
+      propertyPath: colour.b
+      value: 0.100815535
+      objectReference: {fileID: 0}
+    - target: {fileID: 7666651930663201895, guid: a985a14ea77ffa9499a68e72353be759, type: 3}
+      propertyPath: colour.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7666651930663201895, guid: a985a14ea77ffa9499a68e72353be759, type: 3}
+      propertyPath: scaleMode
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7759402707074100814, guid: a985a14ea77ffa9499a68e72353be759, type: 3}
       propertyPath: visual
       value: 
@@ -3133,6 +3168,18 @@ PrefabInstance:
       propertyPath: camera
       value: 
       objectReference: {fileID: 1263930571}
+    - target: {fileID: 7913208950252096550, guid: a985a14ea77ffa9499a68e72353be759, type: 3}
+      propertyPath: limitYaw
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7913208950252096550, guid: a985a14ea77ffa9499a68e72353be759, type: 3}
+      propertyPath: yawLimits.x
+      value: -45
+      objectReference: {fileID: 0}
+    - target: {fileID: 7913208950252096550, guid: a985a14ea77ffa9499a68e72353be759, type: 3}
+      propertyPath: yawLimits.y
+      value: 45
+      objectReference: {fileID: 0}
     - target: {fileID: 7913208950252096550, guid: a985a14ea77ffa9499a68e72353be759, type: 3}
       propertyPath: targetTransform
       value: 
@@ -3800,10 +3847,10 @@ MonoBehaviour:
   shotColour: {r: 1, g: 0, b: 0, a: 1}
   bounceColour: {r: 0, g: 0.6623492, b: 1, a: 1}
   result:
-    didRicochet: 0
+    ricochet: 0
     hitAngle: 0
     direction: {x: 0, y: 0, z: 0}
-    boxColliderHitSide: 0
+    hitSide: 0
   resultDebugHeight: 9
   handleLineThickness: 5
 --- !u!114 &2060938217

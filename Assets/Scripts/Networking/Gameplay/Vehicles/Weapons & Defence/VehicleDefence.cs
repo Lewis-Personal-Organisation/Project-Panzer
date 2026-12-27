@@ -15,7 +15,7 @@ public class HitDebug
     public float timer = 200F;
 }
 
-public class VehicleDefence : VehicleComponent, IVehicleComponentToggleable
+public class VehicleDefence : NetworkedVehicleComponent, IVehicleComponentToggleable
 {
     [SerializeField] private VehicleArmour vehicleArmour;
     [SerializeField] private TriggerDelegator triggerDelegator;
@@ -51,6 +51,7 @@ public class VehicleDefence : VehicleComponent, IVehicleComponentToggleable
     {
         if (Input.GetKeyDown(KeyCode.Alpha0))
         {
+            vehicle.cameraController.Shake(vehicleArmour.OnHitEnemyShakeParams);
             TakeDamageLocal(Extensions.BoxColliderHitSide.Front, 55);
         }
     }
@@ -100,12 +101,12 @@ public class VehicleDefence : VehicleComponent, IVehicleComponentToggleable
             hit.toPos = shellPosition;
             
             // Reflect the target transform if its hits our Box Collider at or above ricochet angle
-            Extensions.ReflectResult reflectResult = ((BoxCollider)triggerEvent.Caller).ReflectWithAngleAdvFromDirection(shellPosition, shellTransform.forward, minAngleForRicochet);
+            Extensions.ReflectResult reflectResult = ((BoxCollider)triggerEvent.Caller).ReflectResultForDirection(shellPosition, shellTransform.forward, minAngleForRicochet);
             hit.reflectResult = reflectResult;
             
-            SceneData.Label("Last bullet Ricochet?: ", $"{reflectResult.didRicochet} - {reflectResult.direction}");
+            // SceneData.Label("Last bullet Ricochet?: ", $"{reflectResult.didRicochet} - {reflectResult.direction}");
 
-            if (reflectResult.didRicochet)
+            if (reflectResult.ricochet)
             {
                 // Check if not near 0
                 if (reflectResult.direction.sqrMagnitude > 0.001f)
@@ -120,7 +121,7 @@ public class VehicleDefence : VehicleComponent, IVehicleComponentToggleable
             {
                 Debug.Log($"VehicleDefence :: We took a hit from {ammo.spawnData.Value.OwnerName}");
                 
-                if (TakeDamage(reflectResult.boxColliderHitSide, ammo.baseDamage))
+                if (TakeDamage(reflectResult.hitSide, ammo.baseDamage))
                 {
                     vehicle.Destroy();
                 }
@@ -132,67 +133,125 @@ public class VehicleDefence : VehicleComponent, IVehicleComponentToggleable
             hits.Add(hit);
         }
     }
-
+    
     /// <summary>
-    /// Called by the Trigger Delegator to handle the shell trigger event
+    /// Called by the Trigger Delegator to handle the shell trigger event on both Shooter and Defender tanks
     /// </summary>
-    /// <param name="triggerEvent"></param>
-    public void CustomOnTriggerEnter(OnTriggerDelegation triggerEvent)
+    /// <param name="hitEvent"></param>
+    public void OnNetworkTriggerEnter(OnNetworkTriggerDelegation hitEvent)
     {
-        // TODO: SELF-HIT filter
-
-        // If not running network, stop
-        if (!VehicleController.IsNetworked)
+        // Return if not networked, non-matching layer, no ammo component, or a self-hit
+        if (!VehicleController.IsNetworked ||
+            (shellMask.value & 1 << hitEvent.Other.gameObject.layer) == 0 ||
+            !hitEvent.Other.transform.root.TryGetComponent(out WeaponAmmoBehaviour ammo) || 
+            ammo.OwnerClientId == hitEvent.OwnerNetObj.OwnerClientId)
+            return;
+        
+        bool isDefender = vehicle != null;           // Defender - the local defender vehicle being hit by a remote shell
+        bool isShooter = !vehicle && ammo.IsOwner;    // Shooter - the local shooters shell hitting a remote vehicle
+        
+        if (!isDefender && !isShooter)
             return;
 
-        if ((shellMask.value & 1 << triggerEvent.Other.gameObject.layer) == 0)
-            return;
-
-        triggerEvent.Other.transform.root.TryGetComponent(out WeaponAmmoBehaviour ammo);
-
-        Vector3 shellForward = ammo.transform.forward;
-        Vector3 shellPosition = ammo.transform.position;
-
+        string x = isDefender ? "Defender" : isShooter ? "Shooter" : "";
+        
+        if (IsLocalPlayer)
+            Debug.Log($"We are the local player ({x})");
+        
         // Reflect the target transform if its hits our Box Collider at or above ricochet angle
-        Extensions.ReflectResult reflectResult = ((BoxCollider)triggerEvent.Caller).ReflectWithAngleAdvFromDirection(shellPosition, shellForward, minAngleForRicochet);
+        Extensions.ReflectResult hitResult = ((BoxCollider)hitEvent.Caller).ReflectResultForDirection(ammo.transform.position, 
+            ammo.transform.forward, 
+            minAngleForRicochet);
 
-        Debug.Log($"Hit: {(reflectResult.didRicochet ? "Deflected" : "Absorbed")}\n" +
-                  $"Angle: {reflectResult.hitAngle}\n" +
-                  $"Side: {reflectResult.boxColliderHitSide}\n");
-
-        // Ricochet
-        if (reflectResult.didRicochet && reflectResult.direction.sqrMagnitude > 0.001f)
+        Debug.Log($"Hit: {(hitResult.ricochet ? "Deflected" : "Absorbed")} | Angle: {hitResult.hitAngle} | Side: {hitResult.hitSide}");
+        
+        if (isShooter)
         {
-            // If we own this ammo, Rotate on our client, to avoid RTT via RPC
-            if (ammo.IsOwner)
-            {
-                ammo.RotateWithOwner(reflectResult.direction.normalized);
-            }
-            else
-            {
-                // If this is another players ammo, shake our camera
-                if (vehicle)
-                    vehicle.cameraController.Shake(vehicleArmour.OnRicochetEnemyShakeParams);
-            }
+            ShooterRotateAndDeflect(hitResult, hitEvent.OwnerNetObj, ammo);
         }
-        // Non-Ricochet
         else
         {
-            // Disable visuals
-            ammo.ToggleVisuals(false);
-            ammo.IncreaseUseAmountServerRPC();
-            
-            // Owned Client Player tank - take damage, shake cam, send notif
-            // Only send Notif on the actual destroyed local client tank
-            if (vehicle)
-            {
-                vehicle.cameraController?.Shake(vehicleArmour.OnHitEnemyShakeParams);
+            DefenderTakeDamage(hitResult, ammo);
+        }
+
+        if (hitResult.ricochet)
+            return;
+        
+        // Consume ammo if non-ricochet
+        ammo.ToggleVisuals(false);
+        ammo.IncreaseUseAmountServerRPC();
+    }
+
+    /// <summary>
+    /// As the shooter, send a RPC to defending client to alert them of deflected hit.
+    /// Also rotate the shell according to its new direction
+    /// </summary>
+    /// <param name="newDirection"></param>
+    /// <param name="defenderNetObj"></param>
+    /// <param name="ammo"></param>
+    private void ShooterRotateAndDeflect(Extensions.ReflectResult result, NetworkObject defenderNetObj, WeaponAmmoBehaviour ammo)
+    {
+        if (!result.ricochet)
+            return;
+        
+        // Verify the defender isn't the shooter
+        if (defenderNetObj.OwnerClientId != ammo.OwnerClientId)
+        {
+            NotifyDeflectServerRpc(defenderNetObj.NetworkObjectId);
+        }
                 
-                if (TakeDamage(reflectResult.boxColliderHitSide, ammo.baseDamage))
-                    GameplayUI.Notifications.Request($"{ammo.spawnData.Value.OwnerName.Value} destroyed {GameplayNetworkManager.localPlayerAvatar.name}");
-            }
+        ammo.RotateWithOwner(result.direction.normalized);
+    }
+
+    /// <summary>
+    /// As the defender, take a non-deflecting hit with damage and manage death
+    /// </summary>
+    /// <param name="ammo"></param>
+    /// <param name="side"></param>
+    private void DefenderTakeDamage(Extensions.ReflectResult result, WeaponAmmoBehaviour ammo)
+    {
+        if (result.ricochet && result.direction.sqrMagnitude > 0.001f)
+            return;
+        
+        GameplayUI.Notifications.NotifySelf($"{ammo.spawnData.Value.OwnerName.Value} hit {GameplayNetworkManager.LocalPlayerNetworkAvatar.name}");
+        vehicle.cameraController?.Shake(vehicleArmour.OnHitEnemyShakeParams);
+
+        bool playerDied = TakeDamage(result.hitSide, ammo.baseDamage);
+                
+        if (playerDied)
+            GameplayUI.Notifications.NotifyAllPlayers($"{ammo.spawnData.Value.OwnerName.Value} destroyed {GameplayNetworkManager.LocalPlayerNetworkAvatar.name}");
+    }
+
+    /// <summary>
+    /// Verify the defender has a defence component and process actions for a deflected hit
+    /// </summary>
+    /// <param name="defenderNetObjectId"></param>
+    [Rpc(SendTo.Server)]
+    private void NotifyDeflectServerRpc(ulong defenderNetObjectId)
+    {
+        if (!NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(defenderNetObjectId, out NetworkObject defenderNetObj))
+            return;
+
+        if (defenderNetObj.TryGetComponent(out VehicleDefence defence))
+        {
+            defence.DeflectOwnerRpc();
+        }
+        else
+        {
+            Debug.LogError($"{defenderNetObjectId} does not have a VehicleDefence component!");
         }
     }
+    
+    /// <summary>
+    /// Processes actions for a deflected hit as a Defender
+    /// </summary>
+    [Rpc(SendTo.Owner)]
+    private void DeflectOwnerRpc()
+    {
+        Debug.Log($"We deflected a shell as client!");
+        vehicle?.cameraController?.Shake(vehicleArmour.OnRicochetEnemyShakeParams);
+    }
+    
 
     /// <summary>
     /// Causes this vehicle to take damage. Returns whether the damage destroyed this vehicle
@@ -219,13 +278,11 @@ public class VehicleDefence : VehicleComponent, IVehicleComponentToggleable
         
         Debug.Log($"Hit taken! => Side {side} | Damage: {damage} | New Health: {health}");
 
-        if (health <= 0F)
-        {
-            vehicle.Destroy();
-            return true;
-        }
+        if (!(health <= 0F)) 
+            return false;
         
-        return false;
+        vehicle.Destroy();
+        return true;
     }
 
     private void TakeDamageLocal(Extensions.BoxColliderHitSide side, float baseDamage)

@@ -4,6 +4,7 @@ using TMPro;
 using Unity.Netcode;
 using Unity.Services.Authentication;
 using Unity.Services.Lobbies;
+using UnityEditor.TerrainTools;
 using UnityEngine;
 
 public class GameplaySceneManager : Singleton<GameplaySceneManager>
@@ -113,6 +114,21 @@ public class GameplaySceneManager : Singleton<GameplaySceneManager>
         {
             await LobbyService.Instance.RemovePlayerAsync(LobbyManager.activeLobby.Id, AuthenticationService.Instance.PlayerId);
         }
+    }
+
+    /// <summary>
+    /// Returns a random spawn Pos/Rot
+    /// </summary>
+    /// <returns></returns>
+    public Pose GetRandomSpawnPose()
+    {
+        int rand = Random.Range(0, spawnPoints.Length);
+        return new Pose(spawnPoints[rand].position, spawnPoints[rand].rotation);
+    }
+
+    public Pose GetSpawnPoint(int index)
+    {
+        return new Pose(spawnPoints[index].position, spawnPoints[index].rotation);
     }
 
     public Transform UnusedRocketTarget()

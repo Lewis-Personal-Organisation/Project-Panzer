@@ -36,7 +36,7 @@ public class GameplayNetworkManager : NetworkSingleton<GameplayNetworkManager>
     
     [SerializeField] RemoteConfigManager.PlayerOptionsConfig m_PlayerOptions;
     
-    [SerializeField] private PlayerAvatar[] playerAvatarPrefabs;
+    [SerializeField] private PlayerNetworkAvatar[] playerAvatarPrefabs;
     [SerializeField] private CameraController playerCameraPrefab;
     [field: SerializeField] public NetworkObject networkObject { get; private set; }
     
@@ -47,9 +47,11 @@ public class GameplayNetworkManager : NetworkSingleton<GameplayNetworkManager>
     public string GetPlayerName(int playerIndex) => Instance.cachedLobby.Players[playerIndex].Data[LobbyManager.PlayerDictionaryData.nameKey].Value;
     public string GetPlayerVehicleIndex(int playerIndex) => Instance.cachedLobby.Players[playerIndex].Data[LobbyManager.PlayerDictionaryData.vehicleIndexKey].Value;
     
-    public List<PlayerAvatar> playerAvatars { get; private set; } = new List<PlayerAvatar>();
-    public static PlayerAvatar localPlayerAvatar;
-    public string localName => localPlayerAvatar.name;
+    public static List<PlayerNetworkAvatar> playerAvatars { get; private set; } = new List<PlayerNetworkAvatar>();
+    public List<PlayerNetworkAvatar> playerAvatarsDebug;
+    public static PlayerNetworkAvatar LocalPlayerNetworkAvatar;
+    public string localName => LocalPlayerNetworkAvatar.name;
+    public static int localIndex => LocalPlayerNetworkAvatar.netIndex.Value;
 
     // Invoked when the Player is fully spawned and Assigned.
     // Useful for queuing actions for objects which need access to Player information such as name or ID.
@@ -108,11 +110,10 @@ public class GameplayNetworkManager : NetworkSingleton<GameplayNetworkManager>
         if (m_IsShuttingDown) return;
 
         // Check if the Player timed out
-        if (Time.realtimeSinceStartup >= clientTimeout && localPlayerAvatar == null)
+        if (Time.realtimeSinceStartup >= clientTimeout && LocalPlayerNetworkAvatar == null)
         {
             Debug.Log("Client timed out so shutting down.");
             Shutdown();
-
             return;
         }
 
@@ -159,7 +160,7 @@ public class GameplayNetworkManager : NetworkSingleton<GameplayNetworkManager>
             {
                 // When a client disconnects, we should show a popup ingame here!
                 
-                GameplayUI.Notifications.Request($"{GetPlayerName((int)clientId)} disconnected!");
+                GameplayUI.Notifications.NotifyAllPlayers($"{GetPlayerName((int)clientId)} disconnected!");
                 message = $"Client {GetPlayerName((int)clientId)} ({clientId}) disconnected! Remaining players: {NetworkManager.Singleton.ConnectedClients.Count}";
             }
             else
@@ -176,16 +177,17 @@ public class GameplayNetworkManager : NetworkSingleton<GameplayNetworkManager>
         }
         
         Debug.Log($"GameplaySceneManager :: OnClientDisconnect :: Message  -> {message}");
+        
         if (ReturnToMenu)
         {
             #if UNITY_EDITOR
             // If editor is quiting, don't use routine
-            await LobbyManager.Instance.activeLobbyEvents.UnsubscribeAsync();
+            await LobbyManager.Instance.UnsubscribeFromLobbyEventsAsync();
             
             if (!EditorQuitWatcher.IsQuiting)
                 await ResetToMainMenu(message);
             #else
-            await LobbyManager.Instance.activeLobbyEvents.UnsubscribeAsync();
+            await LobbyManager.Instance.UnsubscribeFromLobbyEventsAsync();
             await ResetToMainMenu(message);
             #endif
         }
@@ -254,7 +256,7 @@ public class GameplayNetworkManager : NetworkSingleton<GameplayNetworkManager>
         m_IsShuttingDown = true;
 
         // TODO: TEST. ID might be incorrect
-        OnClientDisconnect(localPlayerAvatar.OwnerClientId);
+        OnClientDisconnect(NetworkManager.Singleton.LocalClientId);
     }
     
     /// <summary>
@@ -385,29 +387,30 @@ public class GameplayNetworkManager : NetworkSingleton<GameplayNetworkManager>
     
     void SpawnPlayer(int playerIndex, ulong clientID)
     {
-        Vector3 pos = GameplaySceneManager.Instance.spawnPoints[playerIndex].position;
-        quaternion rot = GameplaySceneManager.Instance.spawnPoints[playerIndex].rotation;
+        Pose spawnPose = GameplaySceneManager.Instance.GetSpawnPoint(playerIndex);
         
-        PlayerAvatar playerAvatar = GameObject.Instantiate(playerAvatarPrefabs[playerIndex], pos, rot);
-        playerAvatar.gameObject.name = ((Object)playerAvatarPrefabs[playerIndex]).name;           // Remove clone from name field
-        playerAvatar.NetworkObject.SpawnWithOwnership(clientID);
-        playerAvatar.SetPlayerAvatarClientRpc(playerIndex, GetPlayerID(playerIndex), GetPlayerName(playerIndex), clientID);
+        PlayerNetworkAvatar playerNetworkAvatar = Instantiate(playerAvatarPrefabs[playerIndex], spawnPose.position, spawnPose.rotation);
+        playerNetworkAvatar.gameObject.name = ((Object)playerAvatarPrefabs[playerIndex]).name;           // Remove clone from name field
+        playerNetworkAvatar.Initialise(playerIndex, GetPlayerID(playerIndex), GetPlayerName(playerIndex));
+        playerNetworkAvatar.NetworkObject.SpawnAsPlayerObject(clientID);
+        playerNetworkAvatar.vehicle.SetTeamColour(playerIndex);
         
+        // If Server
         if (playerIndex == 0)
             OnServerPlayerAssigned?.Invoke();
         
-        Debug.Log($"GameplayNetworkManager :: SpawnPlayer :: Spawned Player with ID {playerIndex}", playerAvatar.gameObject);
+        Debug.Log($"GameplayNetworkManager :: SpawnPlayer :: Spawned Player with ID {playerIndex}", playerNetworkAvatar.gameObject);
     }
     
-    public void AddPlayerAvatar(PlayerAvatar playerAvatar, bool isLocalPlayer)
+    public void AddPlayerAvatar(PlayerNetworkAvatar playerNetworkAvatar)
     {
-        playerAvatars.Add(playerAvatar);
+        playerAvatars.Add(playerNetworkAvatar);
+        playerAvatarsDebug = playerAvatars;
     }
 
-    public void SetLocalAvatar(PlayerAvatar playerAvatar)
+    public void SetLocalAvatar(PlayerNetworkAvatar playerNetworkAvatar)
     {
-        localPlayerAvatar = playerAvatar;
-        localPlayerAvatar.gameObject.name += " (Local Player)";
+        LocalPlayerNetworkAvatar = playerNetworkAvatar;
         OnLocalPlayerAssigned?.Invoke();
     }
     
@@ -415,7 +418,7 @@ public class GameplayNetworkManager : NetworkSingleton<GameplayNetworkManager>
     {
         // Set a timeout if we have not yet setup the avatar. If we have, we'll watch to ensure it isn't
         // destroyed by host. Either way, we return to the lobby if the avatar is missing after timeout.
-        clientTimeout = localPlayerAvatar == null ? Time.realtimeSinceStartup + CLIENT_TIMEOUT : 0;
+        clientTimeout = LocalPlayerNetworkAvatar == null ? Time.realtimeSinceStartup + CLIENT_TIMEOUT : 0;
 
         m_GameCountdownEndsTime = Time.time + COUNTDOWN_DURATION;
         

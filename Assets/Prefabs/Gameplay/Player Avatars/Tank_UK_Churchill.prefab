@@ -72,10 +72,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8056879462341612755}
-  - component: {fileID: 6881081369562689675}
+  - component: {fileID: 9062868514355308028}
   - component: {fileID: 6827614262193728632}
   - component: {fileID: 7115441915488503693}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Shell Collision Delegator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -97,7 +97,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7982582866939490001}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6881081369562689675
+--- !u!114 &9062868514355308028
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -106,16 +106,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 6697305114303154537}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2c39d88434e7e8a45b09952ccb0f3adb, type: 3}
+  m_Script: {fileID: 11500000, guid: 218cc81e6097e9c4f8660e7b9dee62c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  netObj: {fileID: 8601831742884366808}
   caller: {fileID: 6827614262193728632}
   OnTriggerEnterEvent:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8063876861978009509}
         m_TargetAssemblyTypeName: VehicleDefence, Assembly-CSharp
-        m_MethodName: CustomOnTriggerEnter
+        m_MethodName: OnNetworkTriggerEnter
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -638,11 +639,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d186d9ea9de10294da5c21a57324f186, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  index: 0
-  id: 
-  name: 
-  relayId: 0
-  score: 0
+  vehicle: {fileID: 8735465697540438093}
 --- !u!114 &8735465697540438093
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -655,6 +652,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 303f55d10389c3241848b6cf3e5c506a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  netTransform: {fileID: 4662337364251955570}
+  currentRespawnTime: 2.5
+  respawnTime: 2.5
   mobility: {fileID: 11400000, guid: 69762a4f1512cb6488440afe9a287bb4, type: 2}
   <cameraController>k__BackingField: {fileID: 0}
   <inputManager>k__BackingField: {fileID: 8998579079339371193}
@@ -670,10 +670,12 @@ MonoBehaviour:
   stuckManager: {fileID: 5099109183933842090}
   audioListener: {fileID: 7616549311141766862}
   hullRigidbody: {fileID: 3582152835948603133}
+  triggerCollider: {fileID: 401493518992254805}
   <hullBoneTransform>k__BackingField: {fileID: 3624013315225115793}
   centerTransform: {fileID: 4408697606064983819}
-  bodyLean: {fileID: 2427957391795224263}
-  weaponLean: {fileID: 8764180980383383910}
+  physicsMaterial: {fileID: 0}
+  bodyLeanController: {fileID: 2427957391795224263}
+  weaponLeanController: {fileID: 8764180980383383910}
   testing: 0
 --- !u!114 &8998579079339371193
 MonoBehaviour:
@@ -687,7 +689,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 533ad2b3ae11a4a419cef61bc6f93cd0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  lastTraversalState: 0
+  lastInputVehicleState: 0
   lmbPressed: 0
 --- !u!114 &7666651930663201895
 MonoBehaviour:
@@ -705,6 +707,15 @@ MonoBehaviour:
   rightCastPoint: {fileID: 1670711860388255024}
   castDistance: 0.3
   physicsMaterial: {fileID: 13400000, guid: 2f94797d334a81f469c4803175593586, type: 2}
+  left: Left Grounded?
+  right: Right Grounded?
+  state: 0
+  colour: {r: 0, g: 0, b: 0, a: 0}
+  x: 0
+  y: 0
+  w: 0
+  h: 0
+  scaleMode: 0
 --- !u!114 &6437474314342085753
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -757,29 +768,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98c88a42dd8df8743a07e0f140f64fe5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sceneryCollider: {fileID: 401493518992254805}
   sceneryMask:
     serializedVersion: 2
     m_Bits: 0
-  sceneryCollider: {fileID: 401493518992254805}
-  inputSpeed: 0
-  OnCollisionEnterEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 53200175157320520}
-        m_TargetAssemblyTypeName: VehicleBodyMover, Assembly-CSharp
-        m_MethodName: OnCustomCollisionEnter
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  OnCollisionExitEvent:
-    m_PersistentCalls:
-      m_Calls: []
+  throttle: 0
 --- !u!114 &2136361414815535393
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -806,6 +799,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cameraController: {fileID: 0}
   turretTransform: {fileID: 7751730480273763606}
+  limitYaw: 0
+  yawLimits: {x: -30, y: 30}
 --- !u!114 &2427957391795224263
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -818,7 +813,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56e1f61376bcd8f4fb00d0363926281c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  velocityTracker: {fileID: 4425514349993116832}
+  leanSpeed: 0
   debug: 0
   moveInput: 0
   zVelocity: 0
@@ -852,6 +847,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 134f6750b727ee046bbac9ab2e3c6c73, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  leanSpeed: 1.2
   leanInFunction: 15
   leanOutFunction: 14
 --- !u!114 &8063876861978009509
@@ -867,7 +863,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   vehicleArmour: {fileID: 11400000, guid: 0900cfc48731c544ebf5465185d208d4, type: 2}
-  triggerDelegator: {fileID: 6881081369562689675}
+  triggerDelegator: {fileID: 0}
   health: 100
   shellMask:
     serializedVersion: 2
@@ -888,19 +884,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8949c528403d01f4caaf9dc64e356226, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rb: {fileID: 3582152835948603133}
+  <rb>k__BackingField: {fileID: 3582152835948603133}
   x:
-    trackValue: 0
-    velocity: 0
+    trackValue: 1
     deadZone: 0
+    <velocity>k__BackingField: 0
+    <delta>k__BackingField: 0
+    <absoluteDelta>k__BackingField: 0
+    <normalisedDelta>k__BackingField: 0
+    <deltaWithDeadzone>k__BackingField: 0
+    <absoluteDeltaWithDeadzone>k__BackingField: 0
+    <normalisedDeltaWithDeadzone>k__BackingField: 0
+    <lastVelocity>k__BackingField: 0
   y:
     trackValue: 1
-    velocity: 0
     deadZone: 0
+    <velocity>k__BackingField: 0
+    <delta>k__BackingField: 0
+    <absoluteDelta>k__BackingField: 0
+    <normalisedDelta>k__BackingField: 0
+    <deltaWithDeadzone>k__BackingField: 0
+    <absoluteDeltaWithDeadzone>k__BackingField: 0
+    <normalisedDeltaWithDeadzone>k__BackingField: 0
+    <lastVelocity>k__BackingField: 0
   z:
     trackValue: 1
-    velocity: 0
     deadZone: 0.01
+    <velocity>k__BackingField: 0
+    <delta>k__BackingField: 0
+    <absoluteDelta>k__BackingField: 0
+    <normalisedDelta>k__BackingField: 0
+    <deltaWithDeadzone>k__BackingField: 0
+    <absoluteDeltaWithDeadzone>k__BackingField: 0
+    <normalisedDeltaWithDeadzone>k__BackingField: 0
+    <lastVelocity>k__BackingField: 0
 --- !u!114 &5099109183933842090
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -913,14 +930,52 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4099d5ae0f231a441be511c38aa33277, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minPos: 0.001
+  sceneryCollider: {fileID: 401493518992254805}
+  sceneryMask:
+    serializedVersion: 2
+    m_Bits: 1
+  minPos: 0.01
   isStuck: 0
   isMoving: 0
+  stuckSpacePadding: {x: 1.8, y: 1.8, z: 1.8}
+  trappedTimer: 0
+  trappedTimerMax: 5
   stuckTimer: 0
   stuckTimerMax: 1.25
   stuckTime: 0
   stuckHelperTime: 2.5
+  safePositionTimer: 0
   safePosMarker: {fileID: 0}
+  OnCollisionEnterEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5099109183933842090}
+        m_TargetAssemblyTypeName: VehicleStuckManager, Assembly-CSharp
+        m_MethodName: OnCustomCollisionEnter
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnCollisionExitEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5099109183933842090}
+        m_TargetAssemblyTypeName: VehicleStuckManager, Assembly-CSharp
+        m_MethodName: OnCustomCollisionExit
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!136 &2736296236384809592
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1438,11 +1493,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 198506583811698080, guid: a4afec72d7b0d5d44bee980d08e35dde, type: 3}
       propertyPath: InitialModule.maxNumParticles
-      value: 50
+      value: 110
       objectReference: {fileID: 0}
     - target: {fileID: 198506583811698080, guid: a4afec72d7b0d5d44bee980d08e35dde, type: 3}
       propertyPath: InitialModule.startSize.scalar
-      value: 20
+      value: 29.7
       objectReference: {fileID: 0}
     - target: {fileID: 198506583811698080, guid: a4afec72d7b0d5d44bee980d08e35dde, type: 3}
       propertyPath: InitialModule.startSizeY.scalar
@@ -1454,7 +1509,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 198506583811698080, guid: a4afec72d7b0d5d44bee980d08e35dde, type: 3}
       propertyPath: InitialModule.startSpeed.scalar
-      value: 1
+      value: 1.2
       objectReference: {fileID: 0}
     - target: {fileID: 198506583811698080, guid: a4afec72d7b0d5d44bee980d08e35dde, type: 3}
       propertyPath: ShapeModule.randomDirectionAmount
@@ -1462,7 +1517,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 198506583811698080, guid: a4afec72d7b0d5d44bee980d08e35dde, type: 3}
       propertyPath: EmissionModule.rateOverTime.scalar
-      value: 45
+      value: 55
+      objectReference: {fileID: 0}
+    - target: {fileID: 198506583811698080, guid: a4afec72d7b0d5d44bee980d08e35dde, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 1.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 198506583811698080, guid: a4afec72d7b0d5d44bee980d08e35dde, type: 3}
+      propertyPath: InitialModule.startLifetime.minScalar
+      value: 1.35
       objectReference: {fileID: 0}
     - target: {fileID: 198506583811698080, guid: a4afec72d7b0d5d44bee980d08e35dde, type: 3}
       propertyPath: ColorModule.gradient.maxGradient.atime1
@@ -1497,6 +1560,14 @@ PrefabInstance:
       value: 0.92156863
       objectReference: {fileID: 0}
     - target: {fileID: 198506583811698080, guid: a4afec72d7b0d5d44bee980d08e35dde, type: 3}
+      propertyPath: SizeModule.curve.maxCurve.m_Curve.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 198506583811698080, guid: a4afec72d7b0d5d44bee980d08e35dde, type: 3}
+      propertyPath: SizeModule.curve.minCurve.m_Curve.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 198506583811698080, guid: a4afec72d7b0d5d44bee980d08e35dde, type: 3}
       propertyPath: ColorModule.gradient.maxGradient.m_ColorSpace
       value: 0
       objectReference: {fileID: 0}
@@ -1504,10 +1575,30 @@ PrefabInstance:
       propertyPath: ColorModule.gradient.maxGradient.m_NumAlphaKeys
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 198506583811698080, guid: a4afec72d7b0d5d44bee980d08e35dde, type: 3}
+      propertyPath: SizeModule.curve.maxCurve.m_Curve.Array.data[2].time
+      value: 0.69958496
+      objectReference: {fileID: 0}
+    - target: {fileID: 198506583811698080, guid: a4afec72d7b0d5d44bee980d08e35dde, type: 3}
+      propertyPath: SizeModule.curve.maxCurve.m_Curve.Array.data[2].value
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 198506583811698080, guid: a4afec72d7b0d5d44bee980d08e35dde, type: 3}
+      propertyPath: SizeModule.curve.maxCurve.m_Curve.Array.data[2].inSlope
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 198506583811698080, guid: a4afec72d7b0d5d44bee980d08e35dde, type: 3}
+      propertyPath: SizeModule.curve.maxCurve.m_Curve.Array.data[2].outSlope
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 199335774945726444, guid: a4afec72d7b0d5d44bee980d08e35dde, type: 3}
       propertyPath: m_Materials.Array.size
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 199335774945726444, guid: a4afec72d7b0d5d44bee980d08e35dde, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 0adccdc2a4b32954b8aed3fb0d07d3e7, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

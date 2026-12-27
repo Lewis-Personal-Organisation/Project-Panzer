@@ -34,8 +34,8 @@ public class GameplayUI : Singleton<GameplayUI>
         if (GameplayNetworkManager.Instance == null)
             return;
 
-        System.Collections.Generic.List<PlayerAvatar> playerAvatars = GameplayNetworkManager.Instance.playerAvatars;
+        System.Collections.Generic.List<PlayerNetworkAvatar> playerAvatars = GameplayNetworkManager.playerAvatars;
 
-        scoresText.text = string.Join("\n", playerAvatars.Select(playerAvatar => $"{((Object)playerAvatar).name}: {playerAvatar.score}").ToArray());
+        scoresText.text = string.Join("\n", playerAvatars.Select(playerAvatar => $"{((Object)playerAvatar).name}: {playerAvatar.netScore.Value}").ToArray());
     }
 }

@@ -7,7 +7,6 @@ using Button = UnityEngine.UI.Button;
 public class GameplayPauseMenu : Panel
 {
     public bool showRepositionOption = false;
-    public bool cachedReposOption = false;
 
     [SerializeField] private Button quitButton;
     [SerializeField] private Button repositionPlayerButton;
@@ -52,18 +51,17 @@ public class GameplayPauseMenu : Panel
         Cursor.lockState = activeState ? CursorLockMode.Confined : CursorLockMode.Locked;
         Cursor.visible = activeState;
         
-        // Disable when closing, so we can't reposition again straight after a reposition
-        repositionPlayerButton.gameObject.SetActive(cachedReposOption);
-        
         if (activeState)
         {
-            cachedReposOption = showRepositionOption;
-            VehicleController.Instance.DisableSoft();
+            repositionPlayerButton.gameObject.SetActive(showRepositionOption);
+            VehicleController.Instance.PauseMenuDisable();
             onPushAction.Invoke();
         }
         else
         {
-            VehicleController.Instance.EnableSoft();
+            VehicleController.Instance.PauseMenuEnable();
+            repositionPlayerButton.gameObject.SetActive(false);
+            showRepositionOption = false;
             onPopAction.Invoke();
         }
     }

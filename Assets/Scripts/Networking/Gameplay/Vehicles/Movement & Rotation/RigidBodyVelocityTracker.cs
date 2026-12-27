@@ -7,13 +7,21 @@ public class RigidBodyVelocityTracker : LocalVehicleComponent
     [System.Serializable]
     public class VelocityAxisData
     {
-        [FormerlySerializedAs("track")]
         public bool trackValue = false;
-        public float velocity = 0F;
-        internal float delta = 0F;
-        internal float normalisedDelta = 0F;
         [SerializeField] float deadZone = 0.01F;
-        private float lastVelocity = 0F;
+        [field: SerializeField] public float velocity { get; private set; }
+        [field: SerializeField] public float absVelocity => Mathf.Abs(velocity);
+        
+        
+        [field: SerializeField] public float delta { get; private set; }
+        [field: SerializeField] public float absoluteDelta { get; private set; }
+        [field: SerializeField] public float normalisedDelta { get; private set; }
+        
+        [field: SerializeField] public float deltaWithDeadzone { get; private set; }
+        [field: SerializeField] public float absoluteDeltaWithDeadzone { get; private set; }
+        [field: SerializeField] public float normalisedDeltaWithDeadzone { get; private set; }
+        
+        [field: SerializeField] public float lastVelocity { get; private set; }
         
         public float Clamped(float min, float max) => Mathf.Clamp(velocity, min, max);
         
@@ -23,16 +31,20 @@ public class RigidBodyVelocityTracker : LocalVehicleComponent
             
             // Calculate the change since last frame
             delta = velocity - lastVelocity;
+            absoluteDelta = Mathf.Abs(delta);
+            normalisedDelta = delta > 0 ? 1 : delta < 0 ? -1 : 0;
 
-            // Discard values below dead zone
-            if (Mathf.Abs(delta) < deadZone)
+            if (absoluteDelta < Mathf.Abs(deadZone))
             {
-                delta = 0F;
-                normalisedDelta = 0F;
+                deltaWithDeadzone = 0f;
+                absoluteDeltaWithDeadzone = 0f;
+                normalisedDeltaWithDeadzone = 0f;
             }
             else
             {
-                normalisedDelta = delta > 0 ? 1 : delta < 0 ? -1 : 0;
+                deltaWithDeadzone = delta;
+                absoluteDeltaWithDeadzone = absoluteDelta;
+                normalisedDeltaWithDeadzone = normalisedDelta;
             }
         
             // Store current for next frame
@@ -40,8 +52,20 @@ public class RigidBodyVelocityTracker : LocalVehicleComponent
         }
     }
     
-    [SerializeField] private Rigidbody rb;
-    public Vector3 Velocity { get; private set; }
+    [field: SerializeField] public Rigidbody rb { get; private set; }
+
+    [field: SerializeField] public Vector3 Velocity
+    {
+        get
+        {
+            if (!(x.trackValue && y.trackValue && z.trackValue))
+                Debug.LogWarning("RigidBodyVelocityTracker :: All values are used but not tracked!");
+            
+            return new Vector3(x.velocity, y.velocity, z.velocity);
+        }
+    }
+
+    [field: SerializeField] public Vector3 AbsoluteVelocity => Velocity.Abs();
 
     public VelocityAxisData x = new VelocityAxisData();
     public VelocityAxisData y = new VelocityAxisData();
@@ -53,27 +77,26 @@ public class RigidBodyVelocityTracker : LocalVehicleComponent
         base.Awake();
     }
 
-    private void FixedUpdate()
+    public void UpdateState()
     {
         if (!enabled) return;
         if (!x.trackValue && !y.trackValue && !z.trackValue) return;
 
-        // local velocity
-        Velocity = transform.InverseTransformDirection(rb.velocity);
+        Vector3 velocity = rb.velocity;
         
         if (x.trackValue)
         {
-            x.Update(Velocity.x);
+            x.Update(Vector3.Dot(velocity, transform.right));
         }
 
         if (y.trackValue)
         {
-            y.Update(Velocity.y);
+            y.Update(Vector3.Dot(velocity, transform.up));
         }
 
         if (z.trackValue)
         {
-            z.Update(Velocity.z);
+            z.Update(Vector3.Dot(velocity, transform.forward));
         }
     }
 }

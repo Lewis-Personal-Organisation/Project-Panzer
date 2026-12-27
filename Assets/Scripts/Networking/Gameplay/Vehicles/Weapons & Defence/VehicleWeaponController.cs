@@ -51,7 +51,7 @@ public abstract class VehicleWeaponController : NetworkedVehicleComponent, IVehi
             }
 
             if (weaponLeanController.shouldLean)
-                weaponLeanController.UpdateLeanValues();
+                weaponLeanController.UpdateState();
         };
     }
 
@@ -90,19 +90,6 @@ public abstract class VehicleWeaponController : NetworkedVehicleComponent, IVehi
         
         // netObj.transform.position = new Vector3(0, -5, 0);              // Hide (reposition) the shell from gameplay
         shell.usedCounter.Value = 0;
-        
-        // shell.spawnData.Value = new ShellSpawnData(
-        //     !shell.spawnData.Value.DirtyBool,
-        //     new Vector3(0, -5, 0),
-        //     Quaternion.identity,
-        //     true,
-        //     new NetworkString(GameplayNetworkManager.Instance.GetPlayerName((int)NetworkManager.ServerClientId)));
-        
-        // Change ownership back to server for when it needs to respawn and reposition a shell. Not required for server-fired shots
-        // if (netObj.OwnerClientId != NetworkManager.ServerClientId)
-        // {
-        //     netObj.ChangeOwnership(NetworkManager.ServerClientId);
-        // }
         
         pooledShells.Enqueue(netObj);
     }

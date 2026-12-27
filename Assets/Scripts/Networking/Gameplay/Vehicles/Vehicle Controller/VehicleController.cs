@@ -1,15 +1,23 @@
+using System.Collections;
 using Sirenix.OdinInspector;
 using Unity.Netcode;
+using Unity.Netcode.Components;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 using Debug = UnityEngine.Debug;
 
 [RequireComponent(typeof(Rigidbody))]
-public class VehicleController : NetworkVehicleComponent, IVehicleComponentToggleable
+public class VehicleController : NetworkBehaviourExtended, IVehicleComponentToggleable
 {
     public static VehicleController Instance { get; private set; }
+    [SerializeField] private NetworkTransform netTransform;
+    
     public VehicleWeaponController WeaponController => weaponController;
 
+    public float currentRespawnTime = 3F;
+    public float respawnTime = 3F;
+    
     [Header("Core Components")]
     public VehicleMobility mobility;
     [field: SerializeField] public CameraController cameraController {get; private set;}
@@ -26,23 +34,27 @@ public class VehicleController : NetworkVehicleComponent, IVehicleComponentToggl
     public VehicleStuckManager stuckManager;
     [SerializeField] private AudioListener audioListener;
     
-    [Header("Transforms")]
+    [Header("Transforms/Rigidbodies/Colliders")]
     public Rigidbody hullRigidbody;
+    public BoxCollider triggerCollider;
     [field: SerializeField] public Transform hullBoneTransform {get; private set;}
     public Transform centerTransform;
     
-    [Header("Color offset")]
-    [Range(1, 12)]
-    private int teamColor = 1;
+    // [Header("Color offset")]
+    // [Range(1, 12)]
+    // private int teamColor = 1;
     
-    internal float gravitationalForce;
+    internal float currentGravityForce;
+    [SerializeField] private PhysicMaterial physicsMaterial;
     
-    [Header("Lean Controllers")]
-    public VehicleBodyLeanController bodyLean;
-    public VehicleWeaponLeanController weaponLean;
+    [FormerlySerializedAs("bodyLean")] [Header("Lean Controllers")]
+    public VehicleBodyLeanController bodyLeanController;
+    [FormerlySerializedAs("weaponLean")] public VehicleWeaponLeanController weaponLeanController;
     
     [Header("Team Colour")]
     private Renderer[] paintMaterials;
+
+    private readonly NetworkVariableAdv<int> netTeamColour = new(1);
     
     
     public static bool IsNetworked => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
@@ -53,9 +65,9 @@ public class VehicleController : NetworkVehicleComponent, IVehicleComponentToggl
 
     [DisableIf("@!EditorApplication.isPlaying")]
     [Button(ButtonSizes.Medium), GUIColor(0.271F, 0.271F, 0.929F)]
-    private void Revive()
+    public void Revive()
     {
-        inputManager.enabled = true;
+        inputManager.Reset();
         weaponController.Enable();
         turretRotator.Enable();
         defence.Enable();
@@ -67,19 +79,23 @@ public class VehicleController : NetworkVehicleComponent, IVehicleComponentToggl
     {
         base.OnNetworkSpawn();
         
+        // Shared!
+        paintMaterials = transform.GetComponentsInChildren<Renderer>();
+        netTeamColour.Bind((int oldVal, int newVal) =>
+        {
+            foreach (Renderer r in paintMaterials)
+                r.material.SetFloat("_ColorOffset", newVal);
+        });
+        
         if (IsOwner)
         {
-            Setup();
+            OwnerSetup();
             // Debug.Log($"Player Object is {NetworkManager.Singleton.LocalClient.PlayerObject.gameObject.name}", gameObject);
             // Debug.Log($"VehicleController :: OnNetworkSpawn() :: IsLocalPlayer => {playerAvatar.IsLocalPlayer} (playerAvatar)", this.gameObject);
         }
         else
         {
-            inputManager.enabled = false;
-            velocityTracker.enabled = false;
-            weaponController.enabled = false;
-            turretRotator.enabled = false;
-            stuckManager.enabled = false;
+            NonOwnerSetup();
         }
     }
 
@@ -87,7 +103,7 @@ public class VehicleController : NetworkVehicleComponent, IVehicleComponentToggl
     {
         if (testing && !IsNetworked)
         {
-            Setup();
+            OwnerSetup();
             inputManager.enabled = true;
         }
     }
@@ -101,7 +117,7 @@ public class VehicleController : NetworkVehicleComponent, IVehicleComponentToggl
     /// <summary>
     /// The setup called on only the owning players client
     /// </summary>
-    private void Setup()
+    private void OwnerSetup()
     {
         Instance = this;
         
@@ -128,18 +144,20 @@ public class VehicleController : NetworkVehicleComponent, IVehicleComponentToggl
         stuckManager.Setup(this);
 
         audioListener.enabled = true;
+        
+        currentGravityForce = mobility.localGravity;
+        physicsMaterial = Instantiate(mobility.physicsMaterial);
 
-        paintMaterials = transform.GetComponentsInChildren<Renderer>();
+        OnFixedUpdate += Simulate;
+    }
 
-        bodyMover.RetainedVelocity = mobility.traction;
-        gravitationalForce = mobility.localGravity;
-
-        foreach (Renderer r in paintMaterials)
-        {
-            r.material.SetFloat("_ColorOffset", teamColor - 1);
-        }
-
-        OnFixedUpdate += ProcessVehicle;
+    private void NonOwnerSetup()
+    {
+        inputManager.enabled = false;
+        velocityTracker.enabled = false;
+        weaponController.enabled = false;
+        turretRotator.enabled = false;
+        stuckManager.enabled = false;
     }
     
     
@@ -147,7 +165,7 @@ public class VehicleController : NetworkVehicleComponent, IVehicleComponentToggl
     /// <summary>
     /// Process Vehicle components
     /// </summary>
-    private void ProcessVehicle()
+    private void Simulate()
     {
         if (NetworkManager == null && !testing)
             Debug.LogError("VehicleController :: NetworkManager not set!");
@@ -163,46 +181,53 @@ public class VehicleController : NetworkVehicleComponent, IVehicleComponentToggl
             Debug.Log("VehicleController :: hullRigidbody.isKinematic corrected!");
         }
         
-        groundDetector.DetectGroundState();
-
-        // SceneData.Label("Can Rotate? ", $"{groundDetector.FullyGrounded}");
-        if (groundDetector.FullyGrounded)
+        SceneData.Label($"Vehicle Stats", options:new SceneData.Args{ colour = new Color32(30, 41, 59, 255)});
+        
+        if (Input.GetKeyDown(KeyCode.Alpha9))
         {
-            bodyRotator.RotateTank();
+            Instance.stuckManager.UnstickPlayerDebug();
         }
         
-        bodyMover.MoveTank(groundDetector.PartiallyGrounded);
+        velocityTracker.UpdateState();
+        groundDetector.UpdateState();
+        stuckManager.UpdateState();
+        
+        UpdateGravityState();
+        
+        // SceneData.Label("Can Rotate? ", $"{groundDetector.FullyGrounded}");
+        if (groundDetector.state == Grounded.Full)
+            bodyRotator.RotateTank();
+        
+        bodyMover.MoveTank();
         
         trackTextureScroller.ApplyTrackScroll();
         
-        bodyLean.UpdateLeanValues();
-        hullBoneTransform.localRotation = Quaternion.Euler(bodyLean.LeanX + weaponLean.LeanX, 0, bodyLean.LeanZ + weaponLean.LeanZ);;
+        bodyLeanController.UpdateState();
+        
+        hullBoneTransform.localRotation = Quaternion.Euler(bodyLeanController.LeanX + weaponLeanController.LeanX, 0, bodyLeanController.LeanZ + weaponLeanController.LeanZ);;
 
+        // Lifetime based on speed
         if (vfxController)
         {
             float speedAsT = Mathf.InverseLerp(mobility.forwardSpeed, 0, velocityTracker.z.velocity);
             vfxController.LerpLifetimeOptions(speedAsT, 0.2f);
         }
         
-        
         // SceneData.Label("Vehicle Movement State: ", $"{inputManager.vehicleState}", 10, 550, 550, 25, Color.black);
         // SceneData.Label("Vehicle Tilt: ", $"{bodyLean.tilt}", 10, 575, 550, 25, Color.black);
-        // SceneData.Label("Vehicle Movement State: ", $"{inputManager.vehicleState}", 10, 550, 550, 25, Color.black);
     }
     
-    public void DisableSoft()
+    public void PauseMenuDisable()
     {
         inputManager.enabled = false;
         weaponController.Disable();
-        // turretRotator.Disable();
         cameraController.takeOrbitInput = false;
     }
     
-    public void EnableSoft()
+    public void PauseMenuEnable()
     {
         inputManager.enabled = true;
         weaponController.Enable();
-        // turretRotator.Enable();
         cameraController.takeOrbitInput = true;
     }
 
@@ -222,6 +247,10 @@ public class VehicleController : NetworkVehicleComponent, IVehicleComponentToggl
         Debug.Log("PLAYER DESTROYED");
         Disable();
         vfxController.aliveParticles.Value = false;
+        
+        Instance.cameraController.TriggerDeathTint();
+        
+        StartCoroutine(RespawnCountdown());
     }
 
     public void Respawn()
@@ -247,5 +276,60 @@ public class VehicleController : NetworkVehicleComponent, IVehicleComponentToggl
     {
         inputManager.enabled = true;
         turretRotator.Enable();
+    }
+
+    private IEnumerator RespawnCountdown()
+    {
+        while (currentRespawnTime > 0)
+        {
+            currentRespawnTime -= Time.deltaTime;
+            yield return null;
+        }
+        currentRespawnTime = respawnTime;
+        
+        Pose pose = GameplaySceneManager.Instance.GetRandomSpawnPose();
+        GameplayUI.RepositionUI.RepositionPlayer(pose, RepositionContext.Death);
+        Debug.Log("PLAYER RESPAWNED");
+    }
+
+    private void UpdateGravityState()
+    {
+        if (groundDetector.state == Grounded.Full)
+        {
+            currentGravityForce = mobility.globalGravity;
+            physicsMaterial.bounciness = mobility.physicsBounciness;
+        }
+        else if (groundDetector.state == Grounded.None)
+        {
+            if (!stuckManager.isStuck)
+            {
+                currentGravityForce = mobility.localGravity;
+            }
+            
+            physicsMaterial.bounciness = 0;
+        }
+    }
+
+    public void ResetAndReposition(Pose newPose)
+    {
+        inputManager.Reset();
+        bodyMover.Reset();
+        
+        hullRigidbody.velocity = Vector3.zero;        
+        hullRigidbody.angularVelocity = Vector3.zero;
+        hullRigidbody.ResetInertiaTensor();                 
+        hullRigidbody.Sleep();
+        
+        netTransform.Teleport(newPose.position, newPose.rotation, netTransform.transform.localScale);
+        // NOTE: MAY NEED TO CALL TELEPORT FOR SNAPPING TO NEW POSITION FOR NETWORK
+        
+        Physics.SyncTransforms();
+        
+        stuckManager.Reset();
+    }
+
+    public void SetTeamColour(int colourIndex)
+    {
+        if (IsServer) netTeamColour.Value = colourIndex;
     }
 }

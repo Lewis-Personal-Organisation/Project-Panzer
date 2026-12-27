@@ -61,7 +61,7 @@ public class LobbySetupUI : Panel
 	/// <summary>
 	/// Toggles interactable buttons for Lobby creation UI
 	/// </summary>
-	public void ToggleLobbyCreationInteractables(bool state)
+	public void SetInteractable(bool state)
 	{
 		privateButton.interactable = state;
 		publicButton.interactable = state;
@@ -77,7 +77,7 @@ public class LobbySetupUI : Panel
 		closeButton.image.color = closeButtonDisabledColour;
 		closeButton.enabled = false;
 
-		ToggleLobbyCreationInteractables(false);
+		SetInteractable(false);
 		UIManager.PushPanel(PreGameplayUI.LoadingIcon.SetText("Creating Lobby..."));
 
 		await SessionManager.Instance.ShutdownNetwork();
@@ -88,6 +88,11 @@ public class LobbySetupUI : Panel
 		// Create lobby with Relay
 		Lobby lobby = await LobbyManager.Instance.CreateLobby(lobbyNameText.text, maxPlayers, GameSave.PlayerName, isLobbyPrivate, relayJoinCode);
 
+		if (lobby == null)
+		{
+			return;
+		}
+		
 		closeButton.image.color = closeButtonEnabledColour;
 		closeButton.enabled = true;
 

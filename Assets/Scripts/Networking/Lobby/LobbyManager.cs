@@ -25,7 +25,7 @@ public class LobbyManager : Singleton<LobbyManager>
 	private const float hostHeartbeatFrequency = 15F;
 	public bool wasGameStarted = false;
 	
-	public ILobbyEvents activeLobbyEvents;
+	public static ILobbyEvents activeLobbyEvents;
 
 	public PlayerDictionaryData playerDictionaryData { get; private set; }
 
@@ -197,7 +197,7 @@ public class LobbyManager : Singleton<LobbyManager>
 	/// </summary>
 	public async Task OnPlayerNotInLobby()
 	{
-		await activeLobbyEvents.UnsubscribeAsync();
+		await Instance.UnsubscribeFromLobbyEventsAsync();
 		OnLobbyChanged -= OnLobbyChanged;
 
 		activeLobby = null;
@@ -248,6 +248,7 @@ public class LobbyManager : Singleton<LobbyManager>
 			playerDictionaryData = new(hostName, false, -1);
 			wasGameStarted = false;
 
+			await UnsubscribeFromLobbyEventsAsync();
 			// Delete any existing lobby we own
 			await DeleteAnyActiveLobbyWithNotify();
 
@@ -266,8 +267,7 @@ public class LobbyManager : Singleton<LobbyManager>
 
 			// Create and cache the new lobby
 			activeLobby = await LobbyService.Instance.CreateLobbyAsync(lobbyName, maxPlayers, options);
-
-			// Debug.Log($"LobbyManager :: Lobby created. Stored relay join code: {activeLobby.Data[relayJoinCodeKey].Value}");
+			Debug.Log($"LobbyManager :: Lobby created. Stored relay join code: {activeLobby.Data[relayJoinCodeKey].Value}");
 			
 			// Register lobby event callbacks
 			LobbyEventCallbacks callbacks = new LobbyEventCallbacks();
@@ -280,33 +280,45 @@ public class LobbyManager : Singleton<LobbyManager>
 			}
 			catch (LobbyServiceException ex)
 			{
-				switch (ex.Reason)
-				{
-					case LobbyExceptionReason.AlreadySubscribedToLobby: 
-						Debug.LogWarning($"Already subscribed to lobby[{activeLobby.Id}]. We did not need to try and subscribe again. Exception Message: {ex.Message}"); 
-						break;
-					case LobbyExceptionReason.SubscriptionToLobbyLostWhileBusy: 
-						Debug.LogWarning($"Subscription to lobby events was lost while it was busy trying to subscribe. Exception Message: {ex.Message}"); 
-						await LeaveJoinedLobby();
-						break;
-					case LobbyExceptionReason.LobbyEventServiceConnectionError: 
-						Debug.LogWarning($"Failed to connect to lobby events. Exception Message: {ex.Message}");
-						await LeaveJoinedLobby();
-						break;
-					default: throw;
-				}
+				Debug.LogError($"LobbyManager :: CreateLobby :: Failed to subscribe to lobby events - {ex.Message}");
+				await LeaveJoinedLobby();
+				activeLobby = null;
+				return null;
 			}
 
 			CacheLocalPlayer();
 			LogLobbyCreation(activeLobby);
+			return activeLobby;
 			// LobbyDebugViewer.Instance.StartCheck(activeLobby.Id, activeLobby.IsPrivate);
 		}
 		catch (Exception e)
 		{
 			Debug.LogError($"LobbyManager :: CreateLobby :: Failed to Create Lobby - {e.Message}");
+			await LeaveJoinedLobby();
+			activeLobby = null;
+			return null;
 		}
-		
-		return activeLobby;
+	}
+	
+	/// <summary>
+	/// Unsubscribes safely from any activeLobby events
+	/// </summary>
+	public async Task UnsubscribeFromLobbyEventsAsync()
+	{
+		if (activeLobbyEvents == null) return;
+
+		try
+		{
+			await activeLobbyEvents.UnsubscribeAsync();
+		}
+		catch (Exception e)
+		{
+			Debug.LogWarning($"LobbyManager :: Failed to unsubscribe from previous lobby events - {e.Message}");
+		}
+		finally
+		{
+			activeLobbyEvents = null;
+		}
 	}
 	
 	/// <summary>
@@ -335,7 +347,7 @@ public class LobbyManager : Singleton<LobbyManager>
 			await RemovePlayerFromLobby(localPlayerId);
 			await OnPlayerNotInLobby();
 			
-			LobbyToMainMenuTransition();
+			ResetToMainMenu();
 		}
 		catch (Exception e)
 		{
@@ -612,10 +624,10 @@ public class LobbyManager : Singleton<LobbyManager>
 	/// <summary>
 	/// Return the Player to the Main menu
 	/// </summary>
-	private void LobbyToMainMenuTransition()
+	private void ResetToMainMenu()
 	{
 		UIManager.PopAllAndPush(PreGameplayUI.MainMenu);
-		PreGameplayUI.LobbySetupMenu.ToggleLobbyCreationInteractables(true);
+		PreGameplayUI.LobbySetupMenu.SetInteractable(true);
 	}
 	
 	/// <summary>
@@ -627,9 +639,8 @@ public class LobbyManager : Singleton<LobbyManager>
 		if (changes.LobbyDeleted)
 		{
 			OnPlayerNotInLobby();
-
-			LobbyToMainMenuTransition();
 			UIManager.PushErrorScreen("Host has closed the Lobby!");
+			ResetToMainMenu();
 		}
 		else
 		{
@@ -646,13 +657,14 @@ public class LobbyManager : Singleton<LobbyManager>
 					// Debug.Log($"LobbyManager :: OnLobbyChangedNotif :: Our Player exists. Checking if Game is ready'd up. Also adjusting player slots etc");
 					var isGameReady = AllPlayersReady(activeLobby);
 
-					// Trigger event with value (This starts the game if all players are ready)
+					// Trigger lobby changed event
 					OnLobbyChanged?.Invoke(activeLobby, isGameReady);
 				}
 				else
 				{
 					// Debug.Log("Lobby Manager :: OnLobbyChangedNotif : Player Not in Lobby");
 					OnPlayerNotInLobby();
+					ResetToMainMenu();
 				}
 				return;
 			}
@@ -709,8 +721,10 @@ public class LobbyManager : Singleton<LobbyManager>
 			}
 			catch (LobbyServiceException ex)
 			{
-				FilterLobbyError(ex);
-				throw;
+				Debug.LogError($"LobbyManager :: CreateLobby :: Failed to subscribe to lobby events - {ex.Message}");
+				await LeaveJoinedLobby();
+				activeLobby = null;
+				return;
 			}
 
 			// Fetch fresh lobby data to get the current relay join code
@@ -748,32 +762,9 @@ public class LobbyManager : Singleton<LobbyManager>
 		catch (Exception e)
 		{
 			activeLobby = null;
-			LobbyToMainMenuTransition();
+			ResetToMainMenu();
 			UIManager.PushErrorScreen("Could not join lobby");
 			Debug.LogException(e);
-		}
-	}
-
-	/// <summary>
-	/// Filters the Lobby Exception and logs the appropriate message to console
-	/// </summary>
-	/// <param name="ex"></param>
-	private void FilterLobbyError(LobbyServiceException ex)
-	{
-		switch (ex.Reason)
-		{
-			case LobbyExceptionReason.AlreadySubscribedToLobby: Debug.LogWarning($"Already subscribed to lobby[{activeLobby.Id}]. We did not need to try and subscribe again. Exception Message: {ex.Message}"); break;
-			case LobbyExceptionReason.SubscriptionToLobbyLostWhileBusy: Debug.LogError($"Subscription to lobby events was lost while it was busy trying to subscribe. Exception Message: {ex.Message}"); break;
-			case LobbyExceptionReason.LobbyEventServiceConnectionError: Debug.LogError($"Failed to connect to lobby events. Exception Message: {ex.Message}"); break;
-			case LobbyExceptionReason.LobbyNotFound: Debug.LogError($"Lobby not found. Exception Message: {ex.Message}"); break;
-			case LobbyExceptionReason.LobbyFull: Debug.LogError($"Lobby full. Exception Message: {ex.Message}"); break;
-			case LobbyExceptionReason.LobbyLocked: Debug.LogError($"Lobby locked. Exception Message: {ex.Message}"); break;
-			case LobbyExceptionReason.IncorrectPassword: Debug.LogError($"Incorrect Password for lobby. Exception Message: {ex.Message}"); break;
-			case LobbyExceptionReason.InvalidJoinCode: Debug.LogError($"Invalid Join Code. Exception Message: {ex.Message}"); break;
-			case LobbyExceptionReason.Gone: Debug.LogError($"Lobby no longer exists. Exception Message: {ex.Message}"); break;
-			case LobbyExceptionReason.RateLimited: Debug.LogError($"You have tried to join a lobby to many times in short period. Please wait 30s and try again. Exception Message: {ex.Message}"); break;
-			case LobbyExceptionReason.AlreadyUnsubscribedFromLobby: Debug.LogError($"{ex.Message}"); break;
-			case LobbyExceptionReason.Unknown: Debug.LogError($"An unknown error occured. Exception Message: {ex.Message}"); break;
 		}
 	}
 

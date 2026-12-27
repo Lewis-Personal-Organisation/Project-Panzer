@@ -19,7 +19,6 @@ public class PreGameplayUI : Singleton<PreGameplayUI>
     [Header("Shared Panels")]
     [SerializeField] private FadedBackgroundUI fadedBackground;
     [SerializeField] private LoadingIcon loadingIcon;
-    [FormerlySerializedAs("notificationUI")]
     [SerializeField] private Notifs notifs;
     public static LoadingIcon LoadingIcon => Instance.loadingIcon;
     public static FadedBackgroundUI FadedBackgroundUI => Instance.fadedBackground;
@@ -29,6 +28,6 @@ public class PreGameplayUI : Singleton<PreGameplayUI>
     private void Awake()
     {
         base.Awake();
-        UIManager.Instance.SetInitialPanels(background, mainMenu);
+        UIManager.Instance.ShowInitialPanels(background, mainMenu);
     }
 }

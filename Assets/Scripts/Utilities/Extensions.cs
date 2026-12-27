@@ -34,6 +34,14 @@ public static class Extensions
     {
         return new Vector3(original.x, original.y, z);
     }
+    public static Vector3 Abs(this Vector3 v)
+    {
+        return new Vector3(Mathf.Abs(v.x), Mathf.Abs(v.y), Mathf.Abs(v.z));
+    }
+    public static Vector2 Abs(this Vector2 v)
+    {
+        return new Vector2(Mathf.Abs(v.x), Mathf.Abs(v.y));
+    }
 
     #endregion
 
@@ -47,10 +55,10 @@ public static class Extensions
     [Serializable]
     public struct ReflectResult
     {
-        public bool didRicochet;
+        public bool ricochet;
         public float hitAngle;
         public Vector3 direction;
-        public BoxColliderHitSide boxColliderHitSide;
+        public BoxColliderHitSide hitSide;
     }
 
     /// <summary>
@@ -107,7 +115,7 @@ public static class Extensions
     /// <summary>
     /// Correctly calculates ricochet reflection vectors in World Space.
     /// </summary>
-    public static ReflectResult ReflectWithAngleAdvFromDirection(this BoxCollider boxCollider, Vector3 hitPoint, Vector3 incomingDirection, float minAngleForRicochet)
+    public static ReflectResult ReflectResultForDirection(this BoxCollider boxCollider, Vector3 hitPoint, Vector3 incomingDirection, float minAngleForRicochet)
     {
         // 1. Get face normal in Local Space, then convert to World Space
         Vector3 localNormal = boxCollider.ClosestSideLocal(hitPoint);
@@ -125,16 +133,20 @@ public static class Extensions
         else if (localNormal.z < -0.5f) boxColliderHitSide = BoxColliderHitSide.Back;
         else if (localNormal.x > 0.5f) boxColliderHitSide = BoxColliderHitSide.Right;
         else if (localNormal.x < -0.5f) boxColliderHitSide = BoxColliderHitSide.Left;
+        
+        // OPTIONAL TOP OR BOTTOM IF EVER NEEDED
+        // else if (localNormal.y > 0.5f) boxColliderHitSide = BoxColliderHitSide.Top;
+        // else if (localNormal.y < -0.5f) boxColliderHitSide = BoxColliderHitSide.Bottom;
 
         // 4. Calculate Vector Reflection
         Vector3 reflectDir = Vector3.Reflect(inDirNormalized, surfaceNormal);
 
         return new ReflectResult
         {
-            didRicochet = didReflect,
+            ricochet = didReflect,
             hitAngle = hitAngle,
             direction = didReflect ? reflectDir : surfaceNormal,
-            boxColliderHitSide = boxColliderHitSide
+            hitSide = boxColliderHitSide
         };
     }
 

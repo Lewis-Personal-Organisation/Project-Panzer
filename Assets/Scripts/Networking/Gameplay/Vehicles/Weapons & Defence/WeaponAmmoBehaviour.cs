@@ -35,7 +35,10 @@ public struct ShellSpawnData : INetworkSerializable
 
 public abstract class WeaponAmmoBehaviour : NetworkBehaviour
 {
-    public NetworkVariable<ShellSpawnData> spawnData = new NetworkVariable<ShellSpawnData>(default,  NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+    public NetworkVariableAdv<ShellSpawnData> spawnData = new NetworkVariableAdv<ShellSpawnData>(default,  NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+    
+    protected ShellSpawnData pendingSpawnData;
+    public void PrepareSpawnData(ShellSpawnData data) => pendingSpawnData = data;
     
     // Tracks the amount of hits for clients
     public NetworkVariable<int> usedCounter = new NetworkVariable<int>(0,  NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);

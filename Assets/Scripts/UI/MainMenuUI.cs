@@ -67,7 +67,6 @@ public class MainMenuUI : Panel
 		else
 		{
 			SetMainMenuName(GameSave.PlayerName);
-			
 		}
 
 		// Display error popup if we reloaded this script from another scene (e.g, gameplay)
@@ -107,6 +106,6 @@ public class MainMenuUI : Panel
 	/// </summary>
 	public void OnJoinPrivateGameButtonPressed()
 	{
-		UIManager.PopAndPush(1, PreGameplayUI.FadedBackgroundUI, PreGameplayUI.TextInputGroup.Prepare(true, false, TextSubmissionContext.RelayJoinCode));
+		UIManager.PopAndPush(1, PreGameplayUI.FadedBackgroundUI, PreGameplayUI.TextInputGroup.Prepare(true, false, TextContext.RelayJoinCode));
 	}
 }

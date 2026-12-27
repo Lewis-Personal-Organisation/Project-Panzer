@@ -4,6 +4,9 @@ using UnityEngine.Serialization;
 [CreateAssetMenu(fileName = "Mobility", menuName = "Vehicles/Mobility Data")]
 public class VehicleMobility : ScriptableObject
 {
+    [Header("Physics")]
+    public PhysicMaterial  physicsMaterial;
+    
     [Header("Movement")]
     public float turnSpeed = 180.0f;
     [field: SerializeField] public float forwardSpeed { get; private set; }
@@ -15,7 +18,8 @@ public class VehicleMobility : ScriptableObject
     [field: SerializeField] public float brakeDelta { get; private set; }
     [field: SerializeField] public float steerVelocity { get; private set; }
     [field: SerializeField] public float physicsBounciness { get; private set; }
-    [field: SerializeField] public float traction { get; private set; } = 0.5F;
+    [field: FormerlySerializedAs("<piTraction>k__BackingField")] [field: SerializeField] public float traction { get; private set; } = 4F;
+    
 
     [Header("Rotation")]
     public float torqueMultipler = 30F;
@@ -28,7 +32,7 @@ public class VehicleMobility : ScriptableObject
     
     [Header("Other")]
     public float trackMultiplier = 0.75f;
-    [Tooltip("The gravity when falling or stuck")]
+    [Tooltip("The gravity when falling")]
     [field: SerializeField] public float localGravity { get; private set; } = -32F;
     [Tooltip("The gravity when grounded")]
     [field: SerializeField] public float globalGravity { get; private set; } = -9.81F;

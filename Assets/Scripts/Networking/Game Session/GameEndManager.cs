@@ -36,8 +36,7 @@ public class GameEndManager : Singleton<GameEndManager>
             playerScoreData = playerScores,
         };
 
-        var playerAvatars = GameplayNetworkManager.Instance.playerAvatars;
-        foreach (var playerAvatar in playerAvatars)
+        foreach (var playerAvatar in GameplayNetworkManager.playerAvatars)
         {
             playerScores.Add(new DataStructs.PlayerScoreData(playerAvatar));
         }
@@ -53,17 +52,17 @@ public class GameEndManager : Singleton<GameEndManager>
         // 3 players tie, each has a 33% chance so, when we encounter the 3rd tie, we give them a 1 in 3 chance.
         var numTies = 1;
 
-        var playerAvatars = GameplayNetworkManager.Instance.playerAvatars;
+        var playerAvatars = GameplayNetworkManager.playerAvatars;
         foreach (var playerAvatar in playerAvatars)
         {
-            if (playerAvatar.score > gameResultsData.winnerScore)
+            if (playerAvatar.netScore.Value > gameResultsData.winnerScore)
             {
                 gameResultsData.winnerPlayerName = playerAvatar.name;
-                gameResultsData.winnerPlayerId = playerAvatar.id;
-                gameResultsData.winnerScore = playerAvatar.score;
+                gameResultsData.winnerPlayerId = playerAvatar.netId.Value.ToString();
+                gameResultsData.winnerScore = playerAvatar.netScore.Value;
                 numTies = 1;
             }
-            else if (playerAvatar.score == gameResultsData.winnerScore)
+            else if (playerAvatar.netScore.Value == gameResultsData.winnerScore)
             {
                 // Base chance of each new tieing player winning on count of players that have tied so, if this
                 // is the 2nd tie, they're given a 1 in 2 chance of winning, and the 3rd receives a 1 in 3.
@@ -71,8 +70,8 @@ public class GameEndManager : Singleton<GameEndManager>
                 if (UnityEngine.Random.Range(0, numTies) == 0)
                 {
                     gameResultsData.winnerPlayerName = playerAvatar.name;
-                    gameResultsData.winnerPlayerId = playerAvatar.id;
-                    gameResultsData.winnerScore = playerAvatar.score;
+                    gameResultsData.winnerPlayerId = playerAvatar.netId.Value.ToString();
+                    gameResultsData.winnerScore = playerAvatar.netScore.Value;
                 }
             }
         }
