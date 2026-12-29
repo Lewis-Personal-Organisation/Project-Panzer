@@ -147,13 +147,13 @@ public class VehicleDefence : NetworkedVehicleComponent, IVehicleComponentToggle
             ammo.OwnerClientId == hitEvent.OwnerNetObj.OwnerClientId)
             return;
         
-        bool isDefender = vehicle != null;           // Defender - the local defender vehicle being hit by a remote shell
-        bool isShooter = !vehicle && ammo.IsOwner;    // Shooter - the local shooters shell hitting a remote vehicle
+        bool isLocalDefender = vehicle != null;           // Defender - the local defender vehicle being hit by a remote shell
+        bool isLocalShooter = !vehicle && ammo.IsOwner;    // Shooter - the local shooters shell hitting a remote vehicle
         
-        if (!isDefender && !isShooter)
+        if (!isLocalDefender && !isLocalShooter)
             return;
 
-        string x = isDefender ? "Defender" : isShooter ? "Shooter" : "";
+        string x = isLocalDefender ? "Defender" : isLocalShooter ? "Shooter" : "";
         
         if (IsLocalPlayer)
             Debug.Log($"We are the local player ({x})");
@@ -162,10 +162,10 @@ public class VehicleDefence : NetworkedVehicleComponent, IVehicleComponentToggle
         Extensions.ReflectResult hitResult = ((BoxCollider)hitEvent.Caller).ReflectResultForDirection(ammo.transform.position, 
             ammo.transform.forward, 
             minAngleForRicochet);
-
-        Debug.Log($"Hit: {(hitResult.ricochet ? "Deflected" : "Absorbed")} | Angle: {hitResult.hitAngle} | Side: {hitResult.hitSide}");
         
-        if (isShooter)
+        Debug.Log($"We (Local {x}) processed hit: {(hitResult.ricochet ? "Deflected" : "Absorbed")} | Angle: {hitResult.hitAngle} | Side: {hitResult.hitSide}");
+        
+        if (isLocalShooter)
         {
             ShooterRotateAndDeflect(hitResult, hitEvent.OwnerNetObj, ammo);
         }
