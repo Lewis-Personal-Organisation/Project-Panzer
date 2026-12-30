@@ -68,7 +68,7 @@ public class ProjectileTrajectory : MonoBehaviour
             gravity,
             out float flightTime);
         
-        rb.velocity = launchVelocity;
+        rb.linearVelocity = launchVelocity;
 
         if (lineRenderer != null)
         {

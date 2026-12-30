@@ -218,14 +218,7 @@ public class LobbyUI : Panel
 		readyButton.interactable = false;
 		leaveButton.interactable = false;
 		
-		if (LobbyManager.Instance.isLobbyHost)
-		{
-			await LobbyManager.Instance.DeleteAnyActiveLobbyWithNotify();
-		}
-		else
-		{
-			await LobbyManager.Instance.LeaveJoinedLobby();
-		}
+		await LobbyManager.Instance.LeaveJoinedLobby(LobbyManager.Instance.isLobbyHost);
 	}
 
 	private void AdjustPlayerSlots()

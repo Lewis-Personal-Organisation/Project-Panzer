@@ -31,7 +31,7 @@ public class VehicleStuckManager : NetworkedVehicleComponent
     public float safePositionTimer = 0;
     public Transform safePosMarker;
     
-    private HashSet<int> sceneryTouchingIDs = new HashSet<int>();
+    private HashSet<EntityId> sceneryTouchingIDs = new HashSet<EntityId>();
     public bool touchingScenery => sceneryTouchingIDs.Count > 0;
     
     private void OnCollisionEnter(Collision other) => OnCollisionEnterEvent?.Invoke(new OnCollisionDelegation(sceneryCollider, other));
@@ -63,7 +63,7 @@ public class VehicleStuckManager : NetworkedVehicleComponent
             return;
 
         // Only register collidable IDs once
-        if (sceneryTouchingIDs.Add(collision.Collision.gameObject.GetInstanceID()))
+        if (sceneryTouchingIDs.Add(collision.Collision.gameObject.GetEntityId()))
         {
             // Debug.Log($"Added {collision.Collision.gameObject.name} to collision list", collision.Collision.gameObject);
         }
@@ -75,7 +75,7 @@ public class VehicleStuckManager : NetworkedVehicleComponent
             return;
 
         // Only register collidable IDs once
-        if (sceneryTouchingIDs.Remove(collision.Collision.gameObject.GetInstanceID()))
+        if (sceneryTouchingIDs.Remove(collision.Collision.gameObject.GetEntityId()))
         {
             // Debug.Log($"Removed {collision.Collision.gameObject.name} from collision list",
             //     collision.Collision.gameObject);

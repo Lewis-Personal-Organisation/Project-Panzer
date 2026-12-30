@@ -40,9 +40,9 @@ public class SelectiveTessellator : MonoBehaviour
     // Tracked values for rebuilding
     private int lastTessellationPasses;
     private bool lastPersistantTessellation;
-    private int lastTessellationBrushID;
+    private EntityId lastTessellationBrushID;
     private float lastMaxVertDrop;
-    private int lastFlatBottomReferenceTransformID;
+    private EntityId lastFlatBottomReferenceTransformID;
     private VertDropOptions lastVertDropSetting = VertDropOptions.MaxDrop;
     
     [Header("Compute Shader")]
@@ -103,41 +103,41 @@ public class SelectiveTessellator : MonoBehaviour
         
         if (vertDropRefTransform)
         {
-            if (lastFlatBottomReferenceTransformID != vertDropRefTransform.GetInstanceID())
+            if (lastFlatBottomReferenceTransformID != vertDropRefTransform.GetEntityId())
             {
                 // TR changed
-                lastFlatBottomReferenceTransformID = vertDropRefTransform.GetInstanceID();
+                lastFlatBottomReferenceTransformID = vertDropRefTransform.GetEntityId();
                 vertDropTrChanged = true;
             }
-            else if (lastFlatBottomReferenceTransformID == -1)
+            else if (lastFlatBottomReferenceTransformID == EntityId.None)
             {
                 // Tr added
                 vertDropSetting = VertDropOptions.Transform;
-                lastFlatBottomReferenceTransformID = vertDropRefTransform.GetInstanceID();
+                lastFlatBottomReferenceTransformID = vertDropRefTransform.GetEntityId();
                 vertDropTrChanged = true;
             }
         }
         else
         {
-            if (lastFlatBottomReferenceTransformID != -1)
+            if (lastFlatBottomReferenceTransformID != EntityId.None)
             {
                 // Tr Deleted
                 vertDropSetting = VertDropOptions.MaxDrop;
-                lastFlatBottomReferenceTransformID = -1;
+                lastFlatBottomReferenceTransformID = EntityId.None;
                 vertDropTrChanged = true;
             }
         }
         
         bool discardUpdate = !vertDropTrChanged && Mathf.Approximately(lastMaxVertDrop, maxVertDrop) && lastTessellationPasses == tessellationPasses && lastVertDropSetting == vertDropSetting &&
                                    lastPersistantTessellation == persistentTessellation && 
-                                   (!brush || lastTessellationBrushID == brush.GetInstanceID());
+                                   (!brush || lastTessellationBrushID == brush.GetEntityId());
 
         if (discardUpdate == false)
         {
             lastMaxVertDrop = maxVertDrop;
             lastTessellationPasses = tessellationPasses;
             lastVertDropSetting = vertDropSetting;
-            lastTessellationBrushID = brush.GetInstanceID();
+            lastTessellationBrushID = brush.GetEntityId();
             lastPersistantTessellation = persistentTessellation;
         }
         

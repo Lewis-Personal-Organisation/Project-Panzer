@@ -45,7 +45,7 @@ public class VehicleController : NetworkBehaviourExtended, IVehicleComponentTogg
     // private int teamColor = 1;
     
     internal float currentGravityForce;
-    [SerializeField] private PhysicMaterial physicsMaterial;
+    [SerializeField] private PhysicsMaterial physicsMaterial;
     
     [FormerlySerializedAs("bodyLean")] [Header("Lean Controllers")]
     public VehicleBodyLeanController bodyLeanController;
@@ -315,7 +315,7 @@ public class VehicleController : NetworkBehaviourExtended, IVehicleComponentTogg
         inputManager.Reset();
         bodyMover.Reset();
         
-        hullRigidbody.velocity = Vector3.zero;        
+        hullRigidbody.linearVelocity = Vector3.zero;        
         hullRigidbody.angularVelocity = Vector3.zero;
         hullRigidbody.ResetInertiaTensor();                 
         hullRigidbody.Sleep();

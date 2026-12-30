@@ -5,7 +5,7 @@ using UnityEngine.Serialization;
 public class VehicleMobility : ScriptableObject
 {
     [Header("Physics")]
-    public PhysicMaterial  physicsMaterial;
+    public PhysicsMaterial  physicsMaterial;
     
     [Header("Movement")]
     public float turnSpeed = 180.0f;

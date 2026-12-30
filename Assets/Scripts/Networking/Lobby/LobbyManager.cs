@@ -281,7 +281,7 @@ public class LobbyManager : Singleton<LobbyManager>
 			catch (LobbyServiceException ex)
 			{
 				Debug.LogError($"LobbyManager :: CreateLobby :: Failed to subscribe to lobby events - {ex.Message}");
-				await LeaveJoinedLobby();
+				await LeaveJoinedLobby(true);
 				activeLobby = null;
 				return null;
 			}
@@ -294,7 +294,7 @@ public class LobbyManager : Singleton<LobbyManager>
 		catch (Exception e)
 		{
 			Debug.LogError($"LobbyManager :: CreateLobby :: Failed to Create Lobby - {e.Message}");
-			await LeaveJoinedLobby();
+			await LeaveJoinedLobby(true);
 			activeLobby = null;
 			return null;
 		}
@@ -333,21 +333,31 @@ public class LobbyManager : Singleton<LobbyManager>
 		if (activeLobby != null)
 		{
 			Debug.Log("Already in a lobby when attempting to join so leaving old lobby.");
-			await LeaveJoinedLobby();
+			await LeaveJoinedLobby(false);
 		}
 	}
 
 	/// <summary>
 	/// Attempts to remove a Player from the lobby. Used in the context of the local player
 	/// </summary>
-	public async Task LeaveJoinedLobby()
+	public async Task LeaveJoinedLobby(bool isHost)
 	{
 		try
 		{
-			await RemovePlayerFromLobby(localPlayerId);
-			await OnPlayerNotInLobby();
-			
-			ResetToMainMenu();
+			if (isHost)
+			{
+				await Instance.OnPlayerNotInLobby();
+				await Instance.DeleteAnyActiveLobbyWithNotify();
+				Instance.ResetToMainMenu();
+			}
+			else
+			{
+
+				await RemovePlayerFromLobby(localPlayerId);
+				await OnPlayerNotInLobby();
+				ResetToMainMenu();
+
+			}
 		}
 		catch (Exception e)
 		{
@@ -722,7 +732,7 @@ public class LobbyManager : Singleton<LobbyManager>
 			catch (LobbyServiceException ex)
 			{
 				Debug.LogError($"LobbyManager :: CreateLobby :: Failed to subscribe to lobby events - {ex.Message}");
-				await LeaveJoinedLobby();
+				await LeaveJoinedLobby(false);
 				activeLobby = null;
 				return;
 			}
@@ -753,7 +763,7 @@ public class LobbyManager : Singleton<LobbyManager>
 			else
 			{
 				previouslyRefusedUsername = true;
-				await Instance.LeaveJoinedLobby();
+				await Instance.LeaveJoinedLobby(false);
 
 				UIManager.PopAndPush(1, PreGameplayUI.FadedBackgroundUI, PreGameplayUI.TextInputGroup.Prepare(true, true));
 				PreGameplayUI.TextInputGroup.TogglePasteButton(false);
