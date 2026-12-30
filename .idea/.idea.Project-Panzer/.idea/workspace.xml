@@ -1,0 +1,480 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="CMakeProjectFlavorService">
+    <option name="flavorId" value="CMakePlainProjectFlavor" />
+  </component>
+  <component name="CMakeSettings">
+    <configurations />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="e61f87fd-438d-47b6-b05e-3f2daa3f0298" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.Project Panzer/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.Project Panzer/.idea/encodings.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.Project Panzer/.idea/indexLayout.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.Project Panzer/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.Project Panzer/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.Project-Panzer/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.Project-Panzer/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Project-Panzer/.idea/encodings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animated Loading Icons.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animated Loading Icons/Animations.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animated Loading Icons/Animations/Circle half rotating fading anim.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animated Loading Icons/Animations/Circle half rotating fading anim/Circle half rotating fading 7.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animated Loading Icons/Animations/Circle half rotating fading anim/Circle half rotating fading 7/circle_half_rotating_fading_7_1.anim" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animated Loading Icons/Animations/Circle half rotating fading anim/Circle half rotating fading 7/circle_half_rotating_fading_7_1.anim.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animated Loading Icons/Prefabs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animated Loading Icons/Prefabs/Circle half rotating fading.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animated Loading Icons/Prefabs/Circle half rotating fading/Circle half rotating fading 7.prefab" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animated Loading Icons/Prefabs/Circle half rotating fading/Circle half rotating fading 7.prefab.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animated Loading Icons/Spritesheet.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animated Loading Icons/Spritesheet/Icons Spritesheet.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animated Loading Icons/Spritesheet/Icons Spritesheet.png.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Icons/Abstract Background.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Icons/Abstract Background.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Icons/Diamond.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Icons/Diamond.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Icons/Pack 1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Icons/Pack 1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Icons/Pack 2.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Icons/Pack 2.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Icons/avatar.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Icons/avatar.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Icons/cart.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Icons/cart.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Icons/home.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Icons/home.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Icons/power.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Icons/power.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Icons/settings.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Icons/settings.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Icons/user.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Icons/user.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Ranks/Global Elite.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Ranks/Global Elite.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Ranks/Gold.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Ranks/Gold.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Ranks/Legendary.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Ranks/Legendary.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Ranks/Master.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Ranks/Master.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Ranks/Silver Elite.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Ranks/Silver Elite.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Ranks/Silver.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Ranks/Silver.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Shooter/Background 1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Shooter/Background 1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Shooter/Background 2.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Shooter/Background 2.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Shooter/background3.2.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Shooter/background3.2.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Shooter/background3.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Shooter/background3.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Shooter/background4.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Shooter/background4.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Shooter/character1 bg1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Shooter/character1 bg1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Shooter/character1 bg2.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Shooter/character1 bg2.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Shooter/character1 bg3.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Shooter/character1 bg3.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Shooter/character2 bg1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Shooter/character2 bg1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Skies/Clear Skies.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Skies/Clear Skies.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Skies/Game1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Skies/Game1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Skies/Game2.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Skies/Game2.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Skies/Pink Sky.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Skies/Pink Sky.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Skies/Sunset.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Skies/Sunset.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Skies/Turbulence.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Skies/Turbulence.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Skies/level1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Skies/level1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Skies/level2.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Skies/level2.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Skies/level3.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Skies/level3.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Skies/level7.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Skies/level7.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Tutorial/Arrow.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Tutorial/Arrow.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Tutorial/SS 1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Tutorial/SS 1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Tutorial/SS 2.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Tutorial/SS 2.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Tutorial/SS 3.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Tutorial/SS 3.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Tutorial/SS 4.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Tutorial/SS 4.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Tutorial/SS 5.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Tutorial/SS 5.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Tutorial/SS 6.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Tutorial/SS 6.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Vignette.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Demo/Images/Vignette.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Scripts/ParallaxEffect.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Scripts/ParallaxEffect.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Basic/Filled Round.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Basic/Filled Round.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Basic/Filled Rounded Rectangle.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Basic/Filled Rounded Rectangle.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Basic/Filled Square.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Basic/Filled Square.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Basic/Outline Round.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Basic/Outline Round.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Basic/Outline Rounded Rectangle.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Basic/Outline Rounded Rectangle.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Basic/Outline Square 4px.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Basic/Outline Square 4px.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Basic/Outline Square 8px.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Basic/Outline Square 8px.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Icons/Close.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Icons/Close.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Icons/Correct.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Icons/Correct.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Icons/Duo.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Icons/Duo.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Icons/Leave.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Icons/Leave.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Icons/Solo.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Icons/Solo.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Icons/Squad.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Icons/Squad.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Icons/Tick.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Icons/Tick.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Icons/Title.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Icons/Title.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Icons/Warning.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Icons/Warning.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Icons/Wrong.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Icons/Wrong.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Images/Wallpaper.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Images/Wallpaper.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Images/abstract 1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Beautiful Interface/Elements/Textures/Images/abstract 1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/DefaultNetworkPrefabs.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/DefaultNetworkPrefabs.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Editor/Generated/Included Scene Paths.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Editor/Generated/Included Scene Paths.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Editor/Generated/Included Scene Paths.asset.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Editor/Generated/Included Scene Paths.asset.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/FBX/mat_main_tex.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/FBX/mat_main_tex.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Images/Buttons/Button 2.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Images/Buttons/Button 2.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Images/Buttons/Button 3.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Images/Buttons/Button 3.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Images/Buttons/Button Test 1 v2.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Images/Buttons/Button Test 1 v2.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Images/Buttons/Button Test 1 v3.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Images/Buttons/Button Test 1 v3.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Images/Buttons/Button Test 1 v4.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Images/Buttons/Button Test 1 v4.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Images/Buttons/Button Test 1 v5.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Images/Buttons/Button Test 1 v5.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Images/Buttons/Button Test 1 v6.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Images/Buttons/Button Test 1 v6.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Images/Buttons/Button Test 1 v7.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Images/Buttons/Button Test 1 v7.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Images/Buttons/Button Test 1 v8.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Images/Buttons/Button Test 1 v8.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Images/Buttons/Button Test 1 v9.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Images/Buttons/Button Test 1 v9.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Images/Buttons/Button Test 1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Images/Buttons/Button Test 1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Images/Buttons/Host Game Button.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Images/Buttons/Host Game Button.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Images/Buttons/Join Public.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Images/Buttons/Join Public.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Images/Paste Icon.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Images/Paste Icon.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Images/Square.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Images/Square.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Images/Vehicles/BT7.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Images/Vehicles/BT7.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Images/Vehicles/Churchill New.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Images/Vehicles/Churchill New.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Images/Vehicles/Churchill.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Images/Vehicles/Churchill.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Images/Vehicles/Hummel.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Images/Vehicles/Hummel.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Images/Vehicles/M8Greyhound.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Images/Vehicles/M8Greyhound.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Images/Vehicles/T-34-85.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Images/Vehicles/T-34-85.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Images/copy-simple.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Images/copy-simple.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Materials/DebugTrackSpawnMat.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Materials/DebugTrackSpawnMat.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Materials/Grass Material.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Materials/Grass Material.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Materials/Heat Distortion/Churchill Heat Distortion.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Materials/Heat Distortion/Churchill Heat Distortion.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Materials/Sand Material.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Materials/Sand Material.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Materials/Shader Graphs_Projectile Test Graph.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Materials/Shader Graphs_Projectile Test Graph.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Materials/Shell Move Body.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Materials/Shell Move Body.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Materials/Tank Exhaust/Polygon.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Materials/Tank Exhaust/Polygon.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/MilkShake/Demo/Materials/Base 1.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/MilkShake/Demo/Materials/Base 1.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/MilkShake/Demo/Materials/Base.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/MilkShake/Demo/Materials/Base.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/MilkShake/Demo/Materials/Charred.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/MilkShake/Demo/Materials/Charred.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/MilkShake/Demo/Materials/Cube.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/MilkShake/Demo/Materials/Cube.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/New Universal Render Pipeline Asset.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/New Universal Render Pipeline Asset.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/New Universal Render Pipeline Asset_Renderer.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/New Universal Render Pipeline Asset_Renderer.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Particles/Rocket Dust.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Particles/Rocket Dust.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_American_Vehicles_02.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_American_Vehicles_02.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_American_Vehicles_03.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_American_Vehicles_03.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_American_Vehicles_04.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_American_Vehicles_04.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_American_Vehicles_Damaged_01.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_American_Vehicles_Damaged_01.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_German_Vehicles_02.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_German_Vehicles_02.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_German_Vehicles_03.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_German_Vehicles_03.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_German_Vehicles_04.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_German_Vehicles_04.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_German_Vehicles_Damaged_01.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_German_Vehicles_Damaged_01.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_Material_01_B.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_Material_01_B.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_Material_01_C.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_Material_01_C.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_Material_02_B.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_Material_02_B.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_Material_02_C.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_Material_02_C.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_Material_03_B.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_Material_03_B.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_Material_03_C.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_Material_03_C.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_Material_04_B.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_Material_04_B.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_Material_04_C.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_Material_04_C.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_PostersSignsFlags_02.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_PostersSignsFlags_02.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_Russian_Vehicles_02.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_Russian_Vehicles_02.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_Russian_Vehicles_03.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_Russian_Vehicles_03.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_Russian_Vehicles_04.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Alt/Polygon_War_Russian_Vehicles_04.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_American_Tank_Destroyed_01.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_American_Tank_Destroyed_01.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Blood.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Blood.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Cloud.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Cloud.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Dirt_FX.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Dirt_FX.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Emission.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Emission.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Footpath.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Footpath.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_German_Eagle.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_German_Eagle.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_German_Tank_Destroyed_01.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_German_Tank_Destroyed_01.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Glass_Material.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Glass_Material.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Grey.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Grey.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Netting_Material.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Netting_Material.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_RainWater_Mat.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_RainWater_Mat.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Road.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Road.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Rubble.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Rubble.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Russian_Tank_Destroyed_01.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Russian_Tank_Destroyed_01.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Sea.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Sea.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Ship_Material.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Ship_Material.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Smoke_Particle.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Smoke_Particle.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_TankTrack_Material.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_TankTrack_Material.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Water.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Misc/Polygon_War_Water.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Polygon_War_Material_01_A.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Polygon_War_Material_01_A.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Polygon_War_Material_01_Secondary Grass.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Polygon_War_Material_01_Secondary Grass.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Polygon_War_Material_02_A.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Polygon_War_Material_02_A.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Polygon_War_Material_03_A.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Polygon_War_Material_03_A.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Polygon_War_Material_04_A.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Polygon_War_Material_04_A.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Polygon_War_PostersSignsFlags_01.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Polygon_War_PostersSignsFlags_01.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Vehicles/Polygon_War_American_Fighter.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Vehicles/Polygon_War_American_Fighter.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Vehicles/Polygon_War_American_Transport.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Vehicles/Polygon_War_American_Transport.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Vehicles/Polygon_War_American_Vehicles_01.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Vehicles/Polygon_War_American_Vehicles_01.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Vehicles/Polygon_War_England_Fighter.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Vehicles/Polygon_War_England_Fighter.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Vehicles/Polygon_War_German_Dive_Bomber.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Vehicles/Polygon_War_German_Dive_Bomber.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Vehicles/Polygon_War_German_Fighter.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Vehicles/Polygon_War_German_Fighter.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Vehicles/Polygon_War_German_Transport.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Vehicles/Polygon_War_German_Transport.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Vehicles/Polygon_War_German_Vehicles_01.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Vehicles/Polygon_War_German_Vehicles_01.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Vehicles/Polygon_War_Russian_Vehicles_01.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/Materials/Vehicles/Polygon_War_Russian_Vehicles_01.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PolygonWar/User Created/Ground Material/Ground Test Mat.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PolygonWar/User Created/Ground Material/Ground Test Mat.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Polygonal Particles/Assets/Materials/RadiationCloud 1.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Polygonal Particles/Assets/Materials/RadiationCloud 1.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Polygonal Particles/Assets/Materials/RadiationCloud.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Polygonal Particles/Assets/Materials/RadiationCloud.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Testing/Test Shell Mat.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Testing/Test Shell Mat.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Main Menu.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Main Menu.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Screenshots/Screenshot 07-01-2025-19-39-12.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Screenshots/Screenshot 07-01-2025-19-39-12.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Screenshots/Screenshot 14-01-2025-18-37-54.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Screenshots/Screenshot 14-01-2025-18-37-54.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game Data/Gameplay/VehicleMobility.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game Data/Gameplay/VehicleMobility.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/NetworkSingleton.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/NetworkSingleton.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Networking/Game Session/GameplayNetworkManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Networking/Game Session/GameplayNetworkManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Networking/Game Session/GameplayNotifications.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Networking/Game Session/GameplayNotifications.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Networking/Gameplay/Scenery/ExplosionEffector.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Networking/Gameplay/Scenery/ExplosionEffector.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Networking/Gameplay/Vehicles/Movement &amp; Rotation/RigidBodyVelocityTracker.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Networking/Gameplay/Vehicles/Movement &amp; Rotation/RigidBodyVelocityTracker.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Networking/Gameplay/Vehicles/Movement &amp; Rotation/VehicleBodyMover.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Networking/Gameplay/Vehicles/Movement &amp; Rotation/VehicleBodyMover.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Networking/Gameplay/Vehicles/Movement &amp; Rotation/VehicleBodyRotator.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Networking/Gameplay/Vehicles/Movement &amp; Rotation/VehicleBodyRotator.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Networking/Gameplay/Vehicles/Movement &amp; Rotation/VehicleStuckManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Networking/Gameplay/Vehicles/Movement &amp; Rotation/VehicleStuckManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Networking/Gameplay/Vehicles/Vehicle Controller/VehicleController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Networking/Gameplay/Vehicles/Vehicle Controller/VehicleController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Networking/Gameplay/Vehicles/Vehicle Ground Detector/VehicleGroundDetector.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Networking/Gameplay/Vehicles/Vehicle Ground Detector/VehicleGroundDetector.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Networking/Gameplay/Vehicles/Weapons &amp; Defence/VehicleWeaponController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Networking/Gameplay/Vehicles/Weapons &amp; Defence/VehicleWeaponController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Networking/Gameplay/Vehicles/Weapons &amp; Defence/WeaponAmmoBehaviour.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Networking/Gameplay/Vehicles/Weapons &amp; Defence/WeaponAmmoBehaviour.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Networking/Lobby/LobbyManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Networking/Lobby/LobbyManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Networking/Session Management/SessionManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Networking/Session Management/SessionManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Singleton.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Singleton.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/Lobby/LobbyUI.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/Lobby/LobbyUI.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/Lobby/PlayerSlot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/Lobby/PlayerSlot.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/LobbySetupUI.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/LobbySetupUI.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Unused/ProjectileTrajectory.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Unused/ProjectileTrajectory.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Shaders/Heat Distortion.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Shaders/Heat Distortion.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Shaders/Tesselation/Instant Mesh Subdivision (Old))/Tessellator.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Shaders/Tesselation/Instant Mesh Subdivision (Old))/Tessellator.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Shaders/Tesselation/Selective Area Subdivision/B/SelectiveTessellatorB.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Shaders/Tesselation/Selective Area Subdivision/B/SelectiveTessellatorB.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Shaders/Tesselation/Selective Area Subdivision/C/SelectiveTessellatorC.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Shaders/Tesselation/Selective Area Subdivision/C/SelectiveTessellatorC.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Shaders/Tesselation/Selective Area Subdivision/Deform Brush.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Shaders/Tesselation/Selective Area Subdivision/Deform Brush.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Shaders/Tesselation/Selective Area Subdivision/SelectiveTessellator.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Shaders/Tesselation/Selective Area Subdivision/SelectiveTessellator.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Shaders/Tesselation/Selective Area Subdivision/Tesselation Brush.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Shaders/Tesselation/Selective Area Subdivision/Tesselation Brush.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/StylizedTanks_StarterKit/Materials/mat_base_plane.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/StylizedTanks_StarterKit/Materials/mat_base_plane.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/StylizedTanks_StarterKit/Materials/mat_main_burnt_tex.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/StylizedTanks_StarterKit/Materials/mat_main_burnt_tex.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/StylizedTanks_StarterKit/Materials/mat_main_tex.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/StylizedTanks_StarterKit/Materials/mat_main_tex.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/StylizedTanks_StarterKit/Materials/mat_track_G1.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/StylizedTanks_StarterKit/Materials/mat_track_G1.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/StylizedTanks_StarterKit/Materials/mat_track_R1.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/StylizedTanks_StarterKit/Materials/mat_track_R1.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/StylizedTanks_StarterKit/Materials/mat_track_R2.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/StylizedTanks_StarterKit/Materials/mat_track_R2.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/StylizedTanks_StarterKit/Materials/mat_track_U2.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/StylizedTanks_StarterKit/Materials/mat_track_U2.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/StylizedTanks_StarterKit/Materials/mat_track_UK1.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/StylizedTanks_StarterKit/Materials/mat_track_UK1.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/StylizedTanks_StarterKit/Materials/mat_track_US1.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/StylizedTanks_StarterKit/Materials/mat_track_US1.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/StylizedTanks_StarterKit/Materials/mat_wheel_G1.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/StylizedTanks_StarterKit/Materials/mat_wheel_G1.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Fonts/LiberationSans.ttf.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Fonts/LiberationSans.ttf.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Drop Shadow.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Drop Shadow.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Drop Shadow.mat.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Drop Shadow.mat.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Outline.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Outline.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Outline.mat.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Outline.mat.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF.asset.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF.asset.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/LineBreaking Following Characters.txt.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/LineBreaking Following Characters.txt.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/LineBreaking Leading Characters.txt.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/LineBreaking Leading Characters.txt.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Style Sheets.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Style Sheets.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Style Sheets/Default Style Sheet.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Style Sheets/Default Style Sheet.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Style Sheets/Default Style Sheet.asset.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Style Sheets/Default Style Sheet.asset.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/TMP Settings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/TMP Settings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/TMP Settings.asset.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/TMP Settings.asset.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_Bitmap-Mobile.shader" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_Bitmap-Mobile.shader" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_Bitmap-Mobile.shader.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_Bitmap-Mobile.shader.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF Overlay.shader" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF Overlay.shader" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF Overlay.shader.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF Overlay.shader.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF-Surface.shader" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF-Surface.shader" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF-Surface.shader.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF-Surface.shader.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF.shader" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF.shader" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF.shader.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_SDF.shader.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_Sprite.shader" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_Sprite.shader" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_Sprite.shader.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMP_Sprite.shader.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMPro.cginc" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMPro.cginc" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMPro.cginc.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMPro.cginc.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMPro_Mobile.cginc" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMPro_Mobile.cginc" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMPro_Mobile.cginc.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMPro_Mobile.cginc.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMPro_Properties.cginc" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMPro_Properties.cginc" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMPro_Properties.cginc.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMPro_Properties.cginc.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMPro_Surface.cginc" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMPro_Surface.cginc" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMPro_Surface.cginc.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Shaders/TMPro_Surface.cginc.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Track Mat.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Track Mat.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/UniversalRenderPipelineGlobalSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UniversalRenderPipelineGlobalSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/tank-tracks.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/tank-tracks.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/track2.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/track2.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Packages/manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/Packages/manifest.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Packages/packages-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/Packages/packages-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/GraphicsSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/GraphicsSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/PackageManagerSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/PackageManagerSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/Packages/com.eflatun.scenereference/Settings.json" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/Packages/com.eflatun.scenereference/Settings.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/Packages/com.unity.probuilder/Settings.json" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/Packages/com.unity.probuilder/Settings.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/Packages/com.unity.services.core/Settings.json" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/Packages/com.unity.services.core/Settings.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/Packages/com.unity.testtools.codecoverage/Settings.json" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/Packages/com.unity.testtools.codecoverage/Settings.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/ProjectVersion.txt" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/ProjectVersion.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/SceneTemplateSettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/SceneTemplateSettings.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/ShaderGraphSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/ShaderGraphSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/URPProjectSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/URPProjectSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/VFXManager.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/VFXManager.asset" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Library/PackageCache/com.unity.services.multiplayer@c038e5337965/Runtime/Lobbies/SDK/ILobbyService.cs" root0="SKIP_HIGHLIGHTING" />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000052038111245" />
+      <entry key="S2" value="1.0483360322641055" />
+      <entry key="S5" value="1.3472220529799999" />
+      <entry key="S10" value="1.7972090835061425" />
+      <entry key="S30" value="2.899621151815974" />
+      <entry key="S60" value="3.656147641721097" />
+      <entry key="M2" value="4.230330847627334" />
+      <entry key="M5" value="5.036729171313553" />
+      <entry key="M10" value="6.989727221851524" />
+      <entry key="M15" value="8.854096471492422" />
+      <entry key="M30" value="12.336093319317959" />
+      <entry key="H1" value="15.123323098770301" />
+      <entry key="H2" value="16.90082171770885" />
+      <entry key="H4" value="17.906606924645352" />
+      <entry key="D1" value="18.811351448710795" />
+      <entry key="W1" value="18.972888536897905" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="4.8767708858824075E-198" />
+      <entry key="S5" value="2.267617507554948E-79" />
+      <entry key="S10" value="8.263332748198045E-40" />
+      <entry key="S30" value="2.1888671421878565E-13" />
+      <entry key="S60" value="9.865068755925356E-7" />
+      <entry key="M2" value="0.002287396355209359" />
+      <entry key="M5" value="0.30149801396956033" />
+      <entry key="M10" value="1.7755575914128163" />
+      <entry key="M15" value="3.2996651375538386" />
+      <entry key="M30" value="6.236184980989961" />
+      <entry key="H1" value="8.630746424512758" />
+      <entry key="H2" value="10.17095728686436" />
+      <entry key="H4" value="11.046075820617599" />
+      <entry key="D1" value="11.835234434101901" />
+      <entry key="W1" value="11.976316384720167" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.010972225591703104" />
+      <entry key="MS500" value="0.40556488235330623" />
+      <entry key="S2" value="0.8321890577038418" />
+      <entry key="S5" value="1.2145138223241827" />
+      <entry key="S10" value="1.696365986957402" />
+      <entry key="S30" value="2.838852488934329" />
+      <entry key="S60" value="3.6167211287139045" />
+      <entry key="M2" value="4.209482325588517" />
+      <entry key="M5" value="5.326795593207921" />
+      <entry key="M10" value="8.756443652574248" />
+      <entry key="M15" value="12.145729847829136" />
+      <entry key="M30" value="18.56616229731552" />
+      <entry key="H1" value="23.750138028806532" />
+      <entry key="H2" value="27.069528959045503" />
+      <entry key="H4" value="28.951476434107718" />
+      <entry key="D1" value="30.646372563421263" />
+      <entry key="W1" value="30.94917413342514" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 8
+}</component>
+  <component name="ProjectId" id="3OA9Qh2RL6yhXeYhEXBZOrnKmU6" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;Unity__6__Upgrade&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;
+  }
+}</component>
+  <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
+    <configuration name="Start Unity" type="RunUnityExe" factoryName="Unity Executable">
+      <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\Editor\6000.7.1f1\Editor\Unity.exe" />
+      <option name="PROGRAM_PARAMETERS" value="-projectPath &quot;C:\Github Projects\Project-Paner-Unity6\Project-Panzer&quot; -debugCodeOptimization" />
+      <option name="WORKING_DIRECTORY" value="C:\Github Projects\Project-Paner-Unity6\Project-Panzer" />
+      <option name="PASS_PARENT_ENVS" value="1" />
+      <option name="ENV_FILE_PATHS" value="" />
+      <option name="REDIRECT_INPUT_PATH" value="" />
+      <option name="MIXED_MODE_DEBUG" value="0" />
+      <method v="2" />
+    </configuration>
+    <configuration name="Unit Tests (batch mode)" type="RunUnityExe" factoryName="Unity Executable">
+      <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\Editor\6000.7.1f1\Editor\Unity.exe" />
+      <option name="PROGRAM_PARAMETERS" value="-runTests -batchmode -projectPath &quot;C:\Github Projects\Project-Paner-Unity6\Project-Panzer&quot; -testResults Logs/results.xml -logFile Logs/Editor.log -testPlatform EditMode -debugCodeOptimization" />
+      <option name="WORKING_DIRECTORY" value="C:\Github Projects\Project-Paner-Unity6\Project-Panzer" />
+      <option name="PASS_PARENT_ENVS" value="1" />
+      <option name="ENV_FILE_PATHS" value="" />
+      <option name="REDIRECT_INPUT_PATH" value="" />
+      <option name="MIXED_MODE_DEBUG" value="0" />
+      <method v="2" />
+    </configuration>
+    <configuration name="Attach to Unity Editor" type="UNITY_DEBUG_RUN_CONFIGURATION" factoryName="Unity Debug" show_console_on_std_err="false" show_console_on_std_out="false" port="50000" address="localhost" useMixedMode="false">
+      <option name="allowRunningInParallel" value="false" />
+      <option name="coreClr" value="false" />
+      <option name="listenPortForConnections" value="false" />
+      <option name="pid" />
+      <option name="projectPathOnTarget" />
+      <option name="selectedOptions">
+        <list />
+      </option>
+      <method v="2" />
+    </configuration>
+    <configuration name="Attach to" type="UnityDevicePlayer" factoryName="UnityAttachToDevicePlayer">
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="e61f87fd-438d-47b6-b05e-3f2daa3f0298" name="Changes" comment="" />
+      <created>1798575510584</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1798575510584</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="UnityProjectConfiguration" hasMinimizedUI="true" />
+  <component name="UnityProjectDiscoverer">
+    <option name="hasUnityReference" value="true" />
+    <option name="unityProject" value="true" />
+    <option name="unityProjectFolder" value="true" />
+  </component>
+  <component name="UnityUnitTestConfiguration" currentTestLauncher="Both" />
+  <component name="VcsManagerConfiguration">
+    <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.OperationCanceledException" breakIfHandledByOtherCode="false" displayValue="System.OperationCanceledException" />
+          <option name="timeStamp" value="1" />
+        </breakpoint>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.Threading.Tasks.TaskCanceledException" breakIfHandledByOtherCode="false" displayValue="System.Threading.Tasks.TaskCanceledException" />
+          <option name="timeStamp" value="2" />
+        </breakpoint>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.Threading.ThreadAbortException" breakIfHandledByOtherCode="false" displayValue="System.Threading.ThreadAbortException" />
+          <option name="timeStamp" value="3" />
+        </breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>

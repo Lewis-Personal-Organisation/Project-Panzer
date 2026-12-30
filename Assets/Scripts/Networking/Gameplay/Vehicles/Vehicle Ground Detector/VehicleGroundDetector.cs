@@ -20,7 +20,7 @@ public class VehicleGroundDetector : LocalVehicleComponent
     public bool leftSideIsGrounded { get; private set; } = false;
     public bool rightSideIsGrounded { get; private set; } = false;
     private Vector3 lastFramePos;
-    [SerializeField] private PhysicMaterial physicsMaterial;
+    [SerializeField] private PhysicsMaterial physicsMaterial;
 
     public string left, right;
     [FormerlySerializedAs("groundedState")] public Grounded state;

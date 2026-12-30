@@ -67,7 +67,7 @@ public abstract class VehicleWeaponController : NetworkedVehicleComponent, IVehi
     /// <summary>
     /// Server method for returning a weapon shell to the server pool
     /// </summary>
-    [ServerRpc(RequireOwnership = false)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
     public void ReturnToPoolServerRpc(NetworkObjectReference netObjRef)
     {
         if (!netObjRef.TryGet(out NetworkObject netObj))

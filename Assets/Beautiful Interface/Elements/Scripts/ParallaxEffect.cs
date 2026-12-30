@@ -65,7 +65,7 @@ namespace Interface.Elements.Scripts
             {
                 image.color -= Color.black;
                 
-                if (image.GetInstanceID() == set.parent.GetInstanceID())
+                if (image.GetEntityId() == set.parent.GetEntityId())
                     continue;
                 
                 set.foregrounds.Add(image);
