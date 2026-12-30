@@ -16,7 +16,7 @@ public class ExplosionEffector : MonoBehaviour
 
     private void FixedUpdate()
     {
-        rb.velocity = GetCurrentExternalVelocity();
+        rb.linearVelocity = GetCurrentExternalVelocity();
     }
 
 

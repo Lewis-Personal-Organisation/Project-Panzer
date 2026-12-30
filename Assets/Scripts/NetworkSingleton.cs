@@ -20,6 +20,6 @@ public class NetworkSingleton<T> : NetworkBehaviour where T : NetworkSingleton<T
     
     protected virtual new void OnDestroy()
     {
-        Debug.Log($"On Destroy called for {this.GetType().Name} on GameObject{this.gameObject.name} ({GetInstanceID()})");
+        Debug.Log($"On Destroy called for {this.GetType().Name} on GameObject{this.gameObject.name} ({GetEntityId()})");
     }
 }

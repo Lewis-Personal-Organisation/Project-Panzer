@@ -40,9 +40,9 @@ public class SelectiveTessellatorB : MonoBehaviour
     // Tracked values for rebuilding
     private int lastTessellationPasses;
     private bool lastPersistantTessellation;
-    private int lastTessellationBrushID;
+    private EntityId lastTessellationBrushID;
     private float lastMaxVertDrop;
-    private int lastFlatBottomReferenceTransformID;
+    private EntityId lastFlatBottomReferenceTransformID;
     private VertDropOptions lastVertDropSetting = VertDropOptions.MaxDrop;
     
     [Header("Compute Shader")]
@@ -94,55 +94,50 @@ public class SelectiveTessellatorB : MonoBehaviour
         {
             brush.tessellator = this;
         }
+        
+        if (vertDropRefTransform)
+        {
+            lastFlatBottomReferenceTransformID = vertDropRefTransform.GetEntityId();
+        }
     }
 
     private void Update()
     {
-        // Check whether a transform was assigned or deleted
-        bool vertDropTrChanged = false;
-        
-        if (vertDropRefTransform)
-        {
-            if (lastFlatBottomReferenceTransformID != vertDropRefTransform.GetInstanceID())
-            {
-                // TR changed
-                lastFlatBottomReferenceTransformID = vertDropRefTransform.GetInstanceID();
-                vertDropTrChanged = true;
-            }
-            else if (lastFlatBottomReferenceTransformID == -1)
-            {
-                // Tr added
-                vertDropSetting = VertDropOptions.Transform;
-                lastFlatBottomReferenceTransformID = vertDropRefTransform.GetInstanceID();
-                vertDropTrChanged = true;
-            }
-        }
-        else
-        {
-            if (lastFlatBottomReferenceTransformID != -1)
-            {
-                // Tr Deleted
-                vertDropSetting = VertDropOptions.MaxDrop;
-                lastFlatBottomReferenceTransformID = -1;
-                vertDropTrChanged = true;
-            }
-        }
-        
-        bool discardUpdate = !vertDropTrChanged && Mathf.Approximately(lastMaxVertDrop, maxVertDrop) && lastTessellationPasses == tessellationPasses && lastVertDropSetting == vertDropSetting &&
-                                   lastPersistantTessellation == persistentTessellation && 
-                                   (!brush || lastTessellationBrushID == brush.GetInstanceID());
+        if (!brush) return;
 
-        if (discardUpdate == false)
+        // Check whether a transform was assigned, swapped or deleted
+        EntityId currentRefID = vertDropRefTransform ? vertDropRefTransform.GetEntityId() : EntityId.None;
+        bool vertDropTrChanged = currentRefID != lastFlatBottomReferenceTransformID;
+
+        if (vertDropTrChanged)
+        {
+            if (currentRefID == EntityId.None)
+                vertDropSetting = VertDropOptions.MaxDrop;      // Deleted
+            else if (lastFlatBottomReferenceTransformID == EntityId.None)
+                vertDropSetting = VertDropOptions.Transform;    // Added
+
+            lastFlatBottomReferenceTransformID = currentRefID;
+        }
+
+        EntityId brushID = brush.GetEntityId();
+
+        bool inputsChanged = vertDropTrChanged
+                             || !Mathf.Approximately(lastMaxVertDrop, maxVertDrop)
+                             || lastTessellationPasses != tessellationPasses
+                             || lastVertDropSetting != vertDropSetting
+                             || lastPersistantTessellation != persistentTessellation
+                             || lastTessellationBrushID != brushID;
+
+        if (inputsChanged)
         {
             lastMaxVertDrop = maxVertDrop;
             lastTessellationPasses = tessellationPasses;
             lastVertDropSetting = vertDropSetting;
-            lastTessellationBrushID = brush.GetInstanceID();
+            lastTessellationBrushID = brushID;
             lastPersistantTessellation = persistentTessellation;
         }
-        
-        // Rebuild if either is true
-        if (brush.rebuildTessellation || discardUpdate == false)
+
+        if (brush.rebuildTessellation || inputsChanged)
         {
             InputDataChanged();
         }

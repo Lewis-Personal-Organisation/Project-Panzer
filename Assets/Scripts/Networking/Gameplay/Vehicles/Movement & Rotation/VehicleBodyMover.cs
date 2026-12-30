@@ -60,7 +60,7 @@ public class VehicleBodyMover : LocalVehicleComponent
         localVel.z = Mathf.Clamp(localVel.z, -vehicle.mobility.backwardSpeed, vehicle.mobility.forwardSpeed);
         localVel.x *= Mathf.Exp(-vehicle.mobility.traction * dt);
 
-        vehicle.hullRigidbody.velocity = transform.TransformDirection(localVel) + GetCurrentExternalVelocity();
+        vehicle.hullRigidbody.linearVelocity = transform.TransformDirection(localVel) + GetCurrentExternalVelocity();
         input.SetLastInputState();
 
         SceneData.Label($"Input State: ", $"{state.ToString()}");
@@ -129,7 +129,7 @@ public class VehicleBodyMover : LocalVehicleComponent
     public float GetDriftPercentage_DEBUG()
     {
         // 1. Get the local velocity vector
-        Vector3 localVelocity = transform.InverseTransformDirection(vehicle.hullRigidbody.velocity);
+        Vector3 localVelocity = transform.InverseTransformDirection(vehicle.hullRigidbody.linearVelocity);
     
         // 2. Isolate sideways (X) speed and forward (Z) speed magnitude
         float sidewaysSpeed = Mathf.Abs(localVelocity.x);

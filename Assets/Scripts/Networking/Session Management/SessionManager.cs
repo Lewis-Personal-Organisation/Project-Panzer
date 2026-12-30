@@ -1,19 +1,18 @@
-using UnityEngine;
-using Unity.Services.Core;
-using System;
-using System.Threading.Tasks;
-using Unity.Services.Authentication;
 #if UNITY_EDITOR 
 using ParrelSync;
 #endif
-using Unity.Netcode.Transports.UTP;
+
+using System;
+using System.Threading.Tasks;
 using Unity.Netcode;
-using Unity.Networking.Transport;
+using Unity.Netcode.Transports.UTP;
+using Unity.Networking.Transport.Relay;
+using Unity.Services.Authentication;
+using Unity.Services.Core;
 using Unity.Services.Lobbies.Models;
 using Unity.Services.Relay;
-using System.Collections;
-using Unity.Networking.Transport.Relay;
 using Unity.Services.Relay.Models;
+using UnityEngine;
 using UnityEngine.Events;
 
 public class SessionManager : Singleton<SessionManager>
@@ -184,8 +183,11 @@ public class SessionManager : Singleton<SessionManager>
 			Debug.Log($"SessionManager :: RelayService Null?: {RelayService.Instance == null}");
 			JoinAllocation joinAllocation = await RelayService.Instance.JoinAllocationAsync(relayJoinCode);
 			
+			RelayServerData relayServerData = joinAllocation.ToRelayServerData("dtls"); //
 			Debug.Log($"SessionManager :: Successfully joined relay allocation: {joinAllocation.AllocationId}");
-			RelayServerData relayServerData = new RelayServerData(joinAllocation, "dtls");
+			
+			
+			// RelayServerData relayServerData = new RelayServerData(joinAllocation, "dtls");
 			
 			Instance.unityTransport.SetRelayServerData(relayServerData);
 		

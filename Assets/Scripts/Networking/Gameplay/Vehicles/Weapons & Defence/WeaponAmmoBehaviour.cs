@@ -104,7 +104,7 @@ public abstract class WeaponAmmoBehaviour : NetworkBehaviour
     }
 
     /// Tell the server we have used this shell on a client
-    [ServerRpc(RequireOwnership = false)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
     public void IncreaseUseAmountServerRPC()
     {
         usedCounter.Value++;
