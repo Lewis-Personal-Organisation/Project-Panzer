@@ -117,8 +117,9 @@ public class LobbySetupUI : Panel
 			// Debug.Log($"LobbySetupUI :: InitialiseHostWithRelay :: LOBBY JOIN CODE: '{joinCode}'");
 		
 			// Use RelayServerData to properly package all relay information
-			RelayServerData relayServerData = new RelayServerData(allocation, "dtls");
-		
+			// RelayServerData relayServerData = new RelayServerData(allocation, "dtls");
+			RelayServerData relayServerData = allocation.ToRelayServerData("dtls");
+			
 			SessionManager.Instance.unityTransport.SetRelayServerData(relayServerData);
 
 			NetworkManager.Singleton.StartHost();

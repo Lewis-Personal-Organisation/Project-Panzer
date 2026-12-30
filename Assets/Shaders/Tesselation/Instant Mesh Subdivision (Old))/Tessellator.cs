@@ -39,7 +39,7 @@ public class Tessellator : MonoBehaviour
     
     struct uint3 { public uint x, y, z; }
 
-    private int InstID;
+    private EntityId entityID;
     private Vector3 hitPoint;
     public float avg = 0;
     
@@ -59,7 +59,7 @@ public class Tessellator : MonoBehaviour
     
     void Start()
     {
-        InstID = this.gameObject.GetInstanceID();
+        entityID = this.gameObject.GetEntityId();
         
         if (tessShader != null)
             kernelCSMain = tessShader.FindKernel("CSMain");
@@ -168,7 +168,7 @@ public class Tessellator : MonoBehaviour
 
             if (Physics.Raycast(ray, out RaycastHit hit))
             {
-                if (hit.transform.gameObject.GetInstanceID() == InstID)
+                if (hit.transform.gameObject.GetEntityId() == entityID)
                 {
                     SculptAtPoint(hit.point, radius, strength);
                     hitPoint = hit.point;

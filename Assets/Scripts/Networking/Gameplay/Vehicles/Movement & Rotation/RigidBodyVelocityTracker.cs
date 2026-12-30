@@ -82,7 +82,7 @@ public class RigidBodyVelocityTracker : LocalVehicleComponent
         if (!enabled) return;
         if (!x.trackValue && !y.trackValue && !z.trackValue) return;
 
-        Vector3 velocity = rb.velocity;
+        Vector3 velocity = rb.linearVelocity;
         
         if (x.trackValue)
         {

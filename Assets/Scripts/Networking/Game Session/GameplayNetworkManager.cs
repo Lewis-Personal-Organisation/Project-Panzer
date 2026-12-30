@@ -1,17 +1,13 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
-using UnityEngine.Serialization;
 using UnityEngine.SceneManagement;
-using System.Linq;
 using System.Threading.Tasks;
-using Unity.Collections;
-using Unity.Mathematics;
-using Unity.Services.Lobbies.Models;
-using UnityEditor;
 using Object = UnityEngine.Object;
+using Unity.Services.Lobbies.Models;
+
+
 
 public class GameplayNetworkManager : NetworkSingleton<GameplayNetworkManager>
 {
@@ -42,7 +38,7 @@ public class GameplayNetworkManager : NetworkSingleton<GameplayNetworkManager>
     
     public static ulong hostRelayClientId => NetworkManager.Singleton.ConnectedClients[0].ClientId;     // The host is the first connected client
 
-    public Lobby cachedLobby = null;
+    public Lobby cachedLobby;
     public string GetPlayerID(int playerIndex) => Instance.cachedLobby.Players[playerIndex].Id;
     public string GetPlayerName(int playerIndex) => Instance.cachedLobby.Players[playerIndex].Data[LobbyManager.PlayerDictionaryData.nameKey].Value;
     public string GetPlayerVehicleIndex(int playerIndex) => Instance.cachedLobby.Players[playerIndex].Data[LobbyManager.PlayerDictionaryData.vehicleIndexKey].Value;
@@ -431,7 +427,7 @@ public class GameplayNetworkManager : NetworkSingleton<GameplayNetworkManager>
         PlayerStartedGameServerRpc();
     }
     
-    [ServerRpc(RequireOwnership = false)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
     void PlayerStartedGameServerRpc()
     {
         gameplayStartAcknowledgments++;
@@ -469,7 +465,7 @@ public class GameplayNetworkManager : NetworkSingleton<GameplayNetworkManager>
         GameOverAcknowledgedServerRpc();
     }
     
-    [ServerRpc(RequireOwnership = false)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
     void GameOverAcknowledgedServerRpc()
     {
         m_NumGameOverAcknowledgments++;

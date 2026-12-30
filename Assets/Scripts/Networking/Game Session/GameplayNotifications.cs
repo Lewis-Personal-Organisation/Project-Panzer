@@ -235,7 +235,7 @@ public class GameplayNotifications : NetworkBehaviour
     /// <summary>
     /// Queues a Gameplay Notification for the server. Alert clients to also Queue notifications
     /// </summary>
-    [ServerRpc(RequireOwnership = false)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
     private void NotifyAllPlayersInternalServerRPC(string message)
     {
         NotifyLocalPlayer(message);
